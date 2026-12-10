@@ -268,13 +268,26 @@
     addEventListener('resize', () => place(false));
     place(false);
 
-    // autoplay every 4 seconds
+    // autoplay every 4 seconds, only while the stories are on screen.
+    // It walks 1 → 2 → 3, then back 3 → 2 → 1, instead of running on forever.
     const pauseBtn = $('.carousel__pause');
-    let timer = null, userPaused = reduce, hover = false;
+    let timer = null, userPaused = reduce, hover = false, inView = false, seen = false, dir = 1;
+    const pos = () => ((index - base) % total + total) % total;
+    const tick = () => {
+      if (pos() === total - 1) dir = -1;
+      if (pos() === 0) dir = 1;
+      go(dir);
+    };
     const restart = () => {
       clearInterval(timer);
-      if (!userPaused && !hover) timer = setInterval(() => go(1), 4000);
+      if (!userPaused && !hover && inView) timer = setInterval(tick, 4000);
     };
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      // the first time the reader reaches the stories, start from story 1
+      if (inView && !seen) { seen = true; index = base; dir = 1; place(false); }
+      restart();
+    }, { threshold: .35 }).observe(track.parentElement);
     const setPaused = v => {
       userPaused = v;
       pauseBtn.setAttribute('aria-pressed', String(v));
