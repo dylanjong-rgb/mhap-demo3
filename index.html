@@ -434,68 +434,6 @@
   </div>
 </footer>
 
-<!-- Design system (basic): colours, fonts, button states -->
-<section class="ds" aria-labelledby="ds-title">
-  <div class="wrap">
-    <div class="ds__intro">
-      <p class="ds__eyebrow">設計系統</p>
-      <h2 class="ds__title" id="ds-title">基本設計系統</h2>
-      <p class="ds__lead">首頁使用的顏色、字體和按鈕狀態。</p>
-    </div>
-
-    <div class="ds__block">
-      <h3 class="ds__h">顏色</h3>
-      <ul class="swatches">
-        <li><div class="swatch__chip" style="background:#1E50B4"></div><p class="swatch__name">主色藍</p><p class="swatch__hex">#1E50B4</p><p class="swatch__use">標題、按鈕、線條</p></li>
-        <li><div class="swatch__chip" style="background:#163E8F"></div><p class="swatch__name">深藍（懸停）</p><p class="swatch__hex">#163E8F</p><p class="swatch__use">實心按鈕懸停</p></li>
-        <li><div class="swatch__chip" style="background:#232A36"></div><p class="swatch__name">墨色</p><p class="swatch__hex">#232A36</p><p class="swatch__use">正文文字</p></li>
-        <li><div class="swatch__chip" style="background:#545C69"></div><p class="swatch__name">次要文字</p><p class="swatch__hex">#545C69</p><p class="swatch__use">日期、說明</p></li>
-        <li><div class="swatch__chip" style="background:#E9E6E0"></div><p class="swatch__name">紙色</p><p class="swatch__hex">#E9E6E0</p><p class="swatch__use">頁面底色</p></li>
-        <li><div class="swatch__chip" style="background:#FFFFFF"></div><p class="swatch__name">白色</p><p class="swatch__hex">#FFFFFF</p><p class="swatch__use">卡片、按鈕底</p></li>
-        <li><div class="swatch__chip" style="background:#D8D1C4"></div><p class="swatch__name">分隔線</p><p class="swatch__hex">#D8D1C4</p><p class="swatch__use">分隔線、圖片底</p></li>
-        <li><div class="swatch__chip" style="background:#F5D547"></div><p class="swatch__name">彩帶黃</p><p class="swatch__hex">#F5D547</p><p class="swatch__use">彩帶、標籤底、焦點框（只配深色字）</p></li>
-        <li><div class="swatch__chip" style="background:#F2A9CB"></div><p class="swatch__name">彩帶粉紅</p><p class="swatch__hex">#F2A9CB</p><p class="swatch__use">彩帶、故事色塊（只配深色字）</p></li>
-        <li><div class="swatch__chip" style="background:#3A69C9"></div><p class="swatch__name">水印藍</p><p class="swatch__hex">#3A69C9</p><p class="swatch__use">頁腳水印，不承載文字</p></li>
-      </ul>
-    </div>
-
-    <div class="ds__block">
-      <h3 class="ds__h">字體</h3>
-      <div class="fonts">
-        <div class="font-card"><p class="font-card__big">健康樂齡</p><p class="font-card__name">Noto Sans HK</p><p class="font-card__use">中文標題及正文：常規 400、中等 500、粗體 700、特粗 900</p></div>
-        <div class="font-card"><p class="font-card__big" style="font-family:var(--font-num)">128 · 2031</p><p class="font-card__name">Red Hat Display</p><p class="font-card__use">數字及編號：粗體 700、特粗 900</p></div>
-      </div>
-      <div class="type-list">
-        <div class="type-row"><p class="type-row__meta"><b>大標語</b><span>特粗 · 140px</span></p><p style="font-size:3.5rem;font-weight:900;line-height:1.1;color:var(--blue)">健康樂齡，齊齊行動！</p></div>
-        <div class="type-row"><p class="type-row__meta"><b>首頁標題</b><span>粗體 · 56px · 行距 125%</span></p><p style="font-size:3.5rem;font-weight:700;line-height:1.25;color:var(--blue)">健康生活，由今天開始。</p></div>
-        <div class="type-row"><p class="type-row__meta"><b>區塊標題</b><span>粗體 · 44px · 行距 130%</span></p><p style="font-size:2.75rem;font-weight:700;line-height:1.3;color:var(--blue)">從日常出發，探索健康生活。</p></div>
-        <div class="type-row"><p class="type-row__meta"><b>卡片標題</b><span>粗體 · 24px / 21px</span></p><p style="font-size:1.5rem;font-weight:700">怎樣減低在家跌倒的風險？</p></div>
-        <div class="type-row"><p class="type-row__meta"><b>正文</b><span>常規 · 18px · 行距 175%</span></p><p style="font-size:1.125rem">八個健康主題，每篇都附有長者容易跟着做的小貼士。</p></div>
-        <div class="type-row"><p class="type-row__meta"><b>說明文字</b><span>常規 · 16px（最小 15px）</span></p><p style="font-size:1rem;color:var(--muted)">黃太，72 歲　·　2026/10/17</p></div>
-      </div>
-    </div>
-
-    <div class="ds__block">
-      <h3 class="ds__h">按鈕狀態</h3>
-      <div class="states">
-        <div class="states__col"><p class="states__label">預設</p>
-          <span class="btn btn--filled"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span>
-          <span class="btn"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
-        <div class="states__col"><p class="states__label">懸停</p>
-          <span class="btn btn--filled is-hover"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span>
-          <span class="btn is-hover"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
-        <div class="states__col"><p class="states__label">鍵盤焦點</p>
-          <span class="btn btn--filled is-focus"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span>
-          <span class="btn is-focus"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
-        <div class="states__col"><p class="states__label">停用</p>
-          <span class="btn btn--filled is-disabled"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span>
-          <span class="btn is-disabled"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
-      </div>
-      <p class="ds__note">懸停時按鈕填滿主色，文字向上翻轉，箭頭由右滑出再由左滑入（0.5 秒）。按下時縮小至 97%。按鈕高度 56px。</p>
-    </div>
-  </div>
-</section>
-
 <div class="stalker" aria-hidden="true"><div class="stalker__circle">查看</div></div>
 <script src="i18n.js"></script>
 <script src="main.js"></script>
