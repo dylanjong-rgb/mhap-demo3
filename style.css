@@ -62,6 +62,8 @@ ul, ol { list-style: none; }
 
 /* ------------------------------------------------ Intro (blue curtain wiped away by a thick brush stroke) */
 .intro { position: fixed; inset: 0; z-index: 400; pointer-events: none; }
+/* the intro plays once per visit; later page loads (e.g. a language switch) skip it */
+.intro-seen .intro { display: none; }
 .intro svg { width: 100%; height: 100%; display: block; }
 .intro__wipe { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
 .intro__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #fff; text-align: center; }
@@ -233,12 +235,14 @@ body.is-nav-open .mnav { opacity: 1; visibility: visible; }
 /* ------------------------------------------------ Numbers */
 .numbers { background: #fff; }
 .numbers__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-left: 1px solid var(--line); }
-.num { padding: 8px 28px 12px; border-right: 1px solid var(--line); text-align: center; }
-.num__label { font-size: 1.0625rem; font-weight: 700; color: var(--blue); text-align: left; }
-.num__value { margin: 28px 0 16px; font-family: var(--font-num); font-weight: 700; color: var(--blue); font-size: clamp(3rem, calc(4.4vw * var(--fs, 1)), 4rem); line-height: 1.1; white-space: nowrap; }
-.num__value small { font-family: var(--font); font-size: 1.375rem; margin-left: 4px; }
-.num__value--text { font-size: clamp(2rem, calc(2.8vw * var(--fs, 1)), 2.5rem); }
-.num__note { font-size: 1rem; color: var(--muted); }
+.num { display: flex; flex-direction: column; align-items: center; padding: 12px 28px 16px; border-right: 1px solid var(--line); text-align: center; }
+.num__label { align-self: flex-start; font-size: 1.125rem; font-weight: 700; color: var(--blue); text-align: left; }
+.num__icon { width: 72px; height: 72px; margin: 32px 0 20px; color: #7D9CCB; }
+.num__value { margin: 0; font-family: var(--font-num); font-weight: 700; color: var(--blue); font-size: clamp(3rem, calc(4.4vw * var(--fs, 1)), 4rem); line-height: 1; white-space: nowrap; }
+.num__value small { font-family: var(--font); font-size: 1.25rem; margin-left: 4px; }
+.num__note { margin-top: 12px; font-size: 1rem; color: var(--muted); }
+/* The year range cannot be as large as the other figures, so it uses the heavier cut to keep the same visual weight */
+.num__value--text { display: flex; align-items: center; justify-content: center; min-height: clamp(3rem, calc(4.4vw * var(--fs, 1)), 4rem); font-weight: 900; font-size: clamp(2rem, calc(2.9vw * var(--fs, 1)), 2.625rem); }
 
 /* ------------------------------------------------ Cards: shared hover = image zoom 1.06 + title to blue + arrow pass */
 .card-link { display: block; }
@@ -528,10 +532,11 @@ html[data-lang="en"] .hero__slogan { font-size: clamp(3rem, calc(6.4vw * var(--f
 @media (max-width: 640px) {
   .num { padding: 8px 12px 12px; }
   .num__label { font-size: 1rem; }
-  .num__value { font-size: 2.5rem; white-space: normal; margin: 18px 0 10px; }
-  .num__value small { display: block; font-size: 1rem; margin: 2px 0 0; }
-  .num__value--text { font-size: 1.625rem; }
-  .num__note { font-size: 0.9375rem; }
+  .num__icon { width: 56px; height: 56px; margin: 20px 0 14px; }
+  .num__value { font-size: 2.5rem; white-space: normal; }
+  .num__value small { display: block; font-size: 1rem; margin: 4px 0 0; }
+  .num__value--text { font-size: 1.5rem; min-height: 2.5rem; }
+  .num__note { font-size: 0.9375rem; margin-top: 10px; }
   .carousel__ui { flex-wrap: wrap; }
   .arrows { gap: 8px; }
   .arrows button { width: 48px; height: 48px; }

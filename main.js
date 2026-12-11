@@ -34,6 +34,7 @@
 
   function playIntro() {
     if (reduce) return finishIntro();
+    try { sessionStorage.setItem('mhap-intro-seen', '1'); } catch (e) {}
     body.classList.add('is-intro');
     const ms = s => s * 1000;
     const wipe = $('.intro__wipe');
@@ -74,8 +75,35 @@
     requestAnimationFrame(tick);
   }
 
-  if (document.readyState === 'complete') playIntro();
-  else addEventListener('load', playIntro, { once: true });
+  // The intro plays once per visit (tab session). Later loads, such as a language switch, open on the finished hero.
+  const whenLoaded = fn => (document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true }));
+  if (document.documentElement.classList.contains('intro-seen')) {
+    finishIntro();
+    whenLoaded(startMarquee);
+  } else whenLoaded(playIntro);
+
+  /* ---------- Language switch keeps the reader's place ---------- */
+  // Each language is its own URL (?lang=), so switching reloads the page. Before leaving, remember which
+  // section is at the top of the screen and how far into it; the new page scrolls back to the same spot.
+  const blocks = () => $$('main > section, footer');
+  $$('[data-set-lang]').forEach(a => a.addEventListener('click', () => {
+    const y = scrollY + innerHeight * 0.25;
+    const list = blocks();
+    const i = Math.max(0, list.findIndex(b => b.offsetTop + b.offsetHeight > y));
+    const r = (y - list[i].offsetTop) / list[i].offsetHeight;
+    try { sessionStorage.setItem('mhap-lang-place', JSON.stringify({ i, r: Math.min(Math.max(r, 0), 1) })); } catch (e) {}
+  }));
+  let place = null;
+  try { place = JSON.parse(sessionStorage.getItem('mhap-lang-place')); sessionStorage.removeItem('mhap-lang-place'); } catch (e) {}
+  if (place) {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    const restore = () => {
+      const b = blocks()[place.i];
+      if (b) scrollTo({ top: Math.max(0, b.offsetTop + place.r * b.offsetHeight - innerHeight * 0.25), behavior: 'instant' });
+    };
+    restore();
+    whenLoaded(restore); // again once images and fonts have settled the layout
+  }
 
   /* ---------- Header: hide on scroll down, show on scroll up ---------- */
   let lastY = 0, ticking = false;

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('mhap-intro-seen'))document.documentElement.classList.add('intro-seen')}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
@@ -213,10 +213,10 @@
       <p class="sh__desc">一個計劃，連繫長者、家人與社區中心。</p>
     </div>
     <div class="numbers__grid" data-stagger>
-      <div class="num"><p class="num__label">小組課程</p><p class="num__value"><span data-count="16">16</span><small>節</small></p><p class="num__note">為期 8 星期</p></div>
-      <div class="num"><p class="num__label">健康主題</p><p class="num__value"><span data-count="8">8</span><small>個</small></p><p class="num__note">涵蓋身心及社交</p></div>
-      <div class="num"><p class="num__label">社區中心</p><p class="num__value"><span data-count="128">128</span><small>間</small></p><p class="num__note">就在你家附近</p></div>
-      <div class="num"><p class="num__label">計劃期間</p><p class="num__value num__value--text">2026–2031</p><p class="num__note">計劃推行年期</p></div>
+      <div class="num"><p class="num__label">小組課程</p><svg class="num__icon" aria-hidden="true" focusable="false"><use href="icons.svg#users-three"/></svg><p class="num__value"><span data-count="16">16</span><small>節</small></p><p class="num__note">為期 8 星期</p></div>
+      <div class="num"><p class="num__label">健康主題</p><svg class="num__icon" aria-hidden="true" focusable="false"><use href="icons.svg#book-open-text"/></svg><p class="num__value"><span data-count="8">8</span><small>個</small></p><p class="num__note">涵蓋身心及社交</p></div>
+      <div class="num"><p class="num__label">社區中心</p><svg class="num__icon" aria-hidden="true" focusable="false"><use href="icons.svg#buildings"/></svg><p class="num__value"><span data-count="128">128</span><small>間</small></p><p class="num__note">就在你家附近</p></div>
+      <div class="num"><p class="num__label">計劃期間</p><svg class="num__icon" aria-hidden="true" focusable="false"><use href="icons.svg#calendar-blank"/></svg><p class="num__value num__value--text">2026–2031</p><p class="num__note">計劃推行年期</p></div>
     </div>
   </div>
 </section>
