@@ -4,95 +4,985 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>基本設計系統｜多元健康樂齡計劃 MHAP</title>
-<meta name="description" content="MHAP 由香港中文大學賽馬會公共衞生及基層醫療學院發起，透過鄰近的社區中心協助香港長者保持活躍、自主，與社區連繫。">
+<title>設計系統｜多元健康樂齡計劃 MHAP</title>
+<meta name="description" content="MHAP 網站的設計系統：顏色、字體、間距、按鈕、組件、卡片、動效和圖示，數值由網站樣式表即時讀取。">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=80c26cc2">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="dsp">
 <a class="skip" href="#main">跳至主要內容</a>
-<header class="hd dsp__hd">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pause" viewBox="0 0 256 256" fill="currentColor"><rect x="72" y="56" width="36" height="144" rx="8"/><rect x="148" y="56" width="36" height="144" rx="8"/></symbol></svg>
+
+<header class="hd dsp__hd" id="top-of-page">
   <div class="hd__bar">
     <a class="hd__logo" href="index.html" data-keep-lang aria-label="多元健康樂齡計劃 首頁">
       <img src="img/hkjc-logo-hd.svg" alt="香港賽馬會慈善信託基金">
       <span class="hd__logo-text"><b>MHAP</b><span>多元健康樂齡計劃</span></span>
     </a>
+    <h1 class="dsp__title" id="ds-title">MHAP 設計系統</h1>
     <div class="dsp__tools">
-      <div class="lang" aria-label="語言">
-        <a href="ds.html" data-set-lang="hant" lang="zh-Hant">繁</a>
-        <a href="?lang=hans" data-set-lang="hans" lang="zh-Hans">简</a>
-        <a href="?lang=en" data-set-lang="en" lang="en">EN</a>
+      <div class="pick pick--lang">
+        <button class="pick__btn" type="button" aria-expanded="false" aria-controls="pick-lang">
+          <svg class="icon pick__globe" aria-hidden="true"><use href="icons.svg#globe-simple"/></svg>
+          <span class="pick__value" lang="zh-Hant">繁</span>
+          <svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg>
+        </button>
+        <ul class="pick__list" id="pick-lang" hidden>
+          <li><a href="ds.html" data-set-lang="hant" lang="zh-Hant"><span>繁體中文</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+          <li><a href="?lang=hans" data-set-lang="hans" lang="zh-Hans"><span>简体中文</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+          <li><a href="?lang=en" data-set-lang="en" lang="en"><span>English</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+        </ul>
       </div>
-      <a class="btn" href="index.html" data-keep-lang><span class="btn__txt">返回首頁</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
+      <a class="btn" href="index.html" data-keep-lang><span class="btn__txt">返回首頁</span><span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
     </div>
   </div>
 </header>
+
 <main id="main">
-<section class="ds" aria-labelledby="ds-title">
+
+<!-- Hidden full-width .wrap: the page-width diagram in 03 measures the site's real page width from it -->
+<div class="wrap ds-wrapprobe" data-t="wrap" aria-hidden="true"></div>
+
+<div class="ds-shell">
+  <!-- Contents: a sticky sidebar from 1200px, a sticky row of buttons below; each button opens only its own section (ds-nav.js) -->
+  <nav class="ds-side" id="ds-side" aria-labelledby="toc-title">
+    <h2 class="ds-side__title" id="toc-title">目錄</h2>
+    <ol class="ds-side__list">
+      <li><a class="ds-side__a" href="#colour"><span class="ds-side__no">01</span><span class="ds-side__name">顏色</span></a></li>
+      <li><a class="ds-side__a" href="#type"><span class="ds-side__no">02</span><span class="ds-side__name">字體與字級</span></a></li>
+      <li><a class="ds-side__a" href="#space"><span class="ds-side__no">03</span><span class="ds-side__name">間距及版面</span></a></li>
+      <li><a class="ds-side__a" href="#buttons"><span class="ds-side__no">04</span><span class="ds-side__name">按鈕</span></a></li>
+      <li><a class="ds-side__a" href="#components"><span class="ds-side__no">05</span><span class="ds-side__name">組件</span></a></li>
+      <li><a class="ds-side__a" href="#cards"><span class="ds-side__no">06</span><span class="ds-side__name">卡片</span></a></li>
+      <li><a class="ds-side__a" href="#motion"><span class="ds-side__no">07</span><span class="ds-side__name">動效</span></a></li>
+      <li><a class="ds-side__a" href="#icons"><span class="ds-side__no">08</span><span class="ds-side__name">圖示</span></a></li>
+      <li><a class="ds-side__a" href="#access"><span class="ds-side__no">09</span><span class="ds-side__name">無障礙</span></a></li>
+    </ol>
+  </nav>
+
+  <div class="ds-body">
+
+<!-- 01 Colour -->
+<section class="ds-sec ds-sec--white" id="colour" aria-labelledby="colour-title">
   <div class="wrap">
-    <div class="ds__intro">
-      <p class="ds__eyebrow">設計系統</p>
-      <h1 class="ds__title" id="ds-title">基本設計系統</h1>
-      <p class="ds__lead">首頁使用的顏色、字體和按鈕狀態。</p>
+    <div class="sh">
+      <p class="sh__eyebrow">01</p>
+      <h2 class="sh__title" id="colour-title"><span class="mask"><span>顏色</span></span></h2>
+      <p class="sh__desc">只用香港賽馬會慈善信託基金的品牌顏色：馬會藍和馬會黃為主，海港藍和天藍作輔助，灰白作頁面底色。新的顏色要先加成設計變數。</p>
     </div>
 
-    <div class="ds__block">
-      <h3 class="ds__h">顏色</h3>
-      <ul class="swatches">
-        <li><div class="swatch__chip" style="background:#1E50B4"></div><p class="swatch__name">主色藍</p><p class="swatch__hex">#1E50B4</p><p class="swatch__use">標題、按鈕、線條</p></li>
-        <li><div class="swatch__chip" style="background:#163E8F"></div><p class="swatch__name">深藍（懸停）</p><p class="swatch__hex">#163E8F</p><p class="swatch__use">實心按鈕懸停</p></li>
-        <li><div class="swatch__chip" style="background:#232A36"></div><p class="swatch__name">墨色</p><p class="swatch__hex">#232A36</p><p class="swatch__use">正文文字</p></li>
-        <li><div class="swatch__chip" style="background:#545C69"></div><p class="swatch__name">次要文字</p><p class="swatch__hex">#545C69</p><p class="swatch__use">日期、說明</p></li>
-        <li><div class="swatch__chip" style="background:#E9E6E0"></div><p class="swatch__name">紙色</p><p class="swatch__hex">#E9E6E0</p><p class="swatch__use">頁面底色</p></li>
-        <li><div class="swatch__chip" style="background:#FFFFFF"></div><p class="swatch__name">白色</p><p class="swatch__hex">#FFFFFF</p><p class="swatch__use">卡片、按鈕底</p></li>
-        <li><div class="swatch__chip" style="background:#D8D1C4"></div><p class="swatch__name">分隔線</p><p class="swatch__hex">#D8D1C4</p><p class="swatch__use">分隔線、圖片底</p></li>
-        <li><div class="swatch__chip" style="background:#F5D547"></div><p class="swatch__name">彩帶黃</p><p class="swatch__hex">#F5D547</p><p class="swatch__use">彩帶、標籤底、焦點框（只配深色字）</p></li>
-        <li><div class="swatch__chip" style="background:#F2A9CB"></div><p class="swatch__name">彩帶粉紅</p><p class="swatch__hex">#F2A9CB</p><p class="swatch__use">彩帶、故事色塊（只配深色字）</p></li>
-        <li><div class="swatch__chip" style="background:#3A69C9"></div><p class="swatch__name">水印藍</p><p class="swatch__hex">#3A69C9</p><p class="swatch__use">頁腳水印，不承載文字</p></li>
+    <div class="ds-group">
+      <h3 class="ds-group__h">設計變數</h3>
+      <p class="ds-group__lead">在 style.css 的 :root 定義。寫樣式時用 var(--名稱)，不要直接寫色值。</p>
+      <ul class="ds-swatches">
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--blue)"></span><p class="ds-swatch__name">馬會藍 HKJC Blue</p><p><code class="ds-code">--blue</code></p><p class="ds-swatch__hex" data-hex="--blue">#022169</p><p class="ds-swatch__use">主色：標題、首頁標語大字、按鈕、連結、頁腳底色、開場幕布</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--yellow)"></span><p class="ds-swatch__name">馬會黃 HKJC Yellow</p><p><code class="ds-code">--yellow</code></p><p class="ds-swatch__hex" data-hex="--yellow">#FECF13</p><p class="ds-swatch__use">主色：鍵盤焦點框、標題螢光筆、引言氣泡、專家標籤、彩帶</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--harbour)"></span><p class="ds-swatch__name">海港藍 Harbour Blue</p><p><code class="ds-code">--harbour</code></p><p class="ds-swatch__hex" data-hex="--harbour">#0549E8</p><p class="ds-swatch__use">輔助色：實心按鈕懸停</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--blue-tint)"></span><p class="ds-swatch__name">海港藍 15%</p><p><code class="ds-code">--blue-tint</code></p><p class="ds-swatch__hex" data-hex="--blue-tint">#DAE4FC</p><p class="ds-swatch__use">下拉選項懸停底色</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--sky)"></span><p class="ds-swatch__name">天藍 Sky Blue</p><p><code class="ds-code">--sky</code></p><p class="ds-swatch__hex" data-hex="--sky">#7DE8FA</p><p class="ds-swatch__use">輔助色：彩帶、故事色塊和直條、圖片區直排大字</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--paper)"></span><p class="ds-swatch__name">灰白 Off White</p><p><code class="ds-code">--paper</code></p><p class="ds-swatch__hex" data-hex="--paper">#EDEDF2</p><p class="ds-swatch__use">頁面底色</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--white)"></span><p class="ds-swatch__name">白色 White</p><p><code class="ds-code">--white</code></p><p class="ds-swatch__hex" data-hex="--white">#FFFFFF</p><p class="ds-swatch__use">卡片、按鈕底、藍底上的文字</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--ink)"></span><p class="ds-swatch__name">黑色 Black</p><p><code class="ds-code">--ink</code></p><p class="ds-swatch__hex" data-hex="--ink">#000000</p><p class="ds-swatch__use">正文、首頁大標題和上方短句</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--muted)"></span><p class="ds-swatch__name">灰色（文字用）</p><p><code class="ds-code">--muted</code></p><p class="ds-swatch__hex" data-hex="--muted">#5B5D61</p><p class="ds-swatch__use">日期、說明、編號。品牌灰 #939598 加深而成：原色對比只有 2.6:1，不能寫字。</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--line)"></span><p class="ds-swatch__name">灰色 50%</p><p><code class="ds-code">--line</code></p><p class="ds-swatch__hex" data-hex="--line">#C9CACC</p><p class="ds-swatch__use">分隔線、圖片載入前的底色</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--blue-soft)"></span><p class="ds-swatch__name">淺藍（圖示）</p><p><code class="ds-code">--blue-soft</code></p><p class="ds-swatch__hex" data-hex="--blue-soft">#7D9CCB</p><p class="ds-swatch__use">數字區的大圖示（裝飾），不可用來寫文字。</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--watermark)"></span><p class="ds-swatch__name">水印藍</p><p><code class="ds-code">--watermark</code></p><p class="ds-swatch__hex" data-hex="--watermark">#3A69C9</p><p class="ds-swatch__use">頁腳跑馬燈大字（裝飾），只放在馬會藍上。</p></li>
+        <li class="ds-swatch"><span class="ds-swatch__chip" style="background:var(--gradient)"></span><p class="ds-swatch__name">漸變（只限數碼）</p><p><code class="ds-code">--gradient</code></p><p class="ds-swatch__hex">#0549E8 → #022169</p><p class="ds-swatch__use">海港藍到馬會藍，只用直線漸變。網站暫未使用。</p></li>
       </ul>
     </div>
 
-    <div class="ds__block">
-      <h3 class="ds__h">字體</h3>
-      <div class="fonts">
-        <div class="font-card"><p class="font-card__big">健康樂齡</p><p class="font-card__name">Noto Sans HK</p><p class="font-card__use">中文標題及正文：常規 400、中等 500、粗體 700、特粗 900</p></div>
-        <div class="font-card"><p class="font-card__big" style="font-family:var(--font-num)">128 · 2031</p><p class="font-card__name">Red Hat Display</p><p class="font-card__use">數字及編號：粗體 700、特粗 900</p></div>
-      </div>
-      <div class="type-list">
-        <div class="type-row"><p class="type-row__meta"><b>大標語</b><span>特粗 · 140px</span></p><p style="font-size:3.5rem;font-weight:900;line-height:1.1;color:var(--blue)">健康樂齡，齊齊行動！</p></div>
-        <div class="type-row"><p class="type-row__meta"><b>首頁標題</b><span>粗體 · 56px · 行距 125%</span></p><p style="font-size:3.5rem;font-weight:700;line-height:1.25;color:var(--blue)">健康生活，由今天開始。</p></div>
-        <div class="type-row"><p class="type-row__meta"><b>區塊標題</b><span>粗體 · 44px · 行距 130%</span></p><p style="font-size:2.75rem;font-weight:700;line-height:1.3;color:var(--blue)">從日常出發，探索健康生活。</p></div>
-        <div class="type-row"><p class="type-row__meta"><b>卡片標題</b><span>粗體 · 24px / 21px</span></p><p style="font-size:1.5rem;font-weight:700">怎樣減低在家跌倒的風險？</p></div>
-        <div class="type-row"><p class="type-row__meta"><b>正文</b><span>常規 · 18px · 行距 175%</span></p><p style="font-size:1.125rem">八個健康主題，每篇都附有長者容易跟着做的小貼士。</p></div>
-        <div class="type-row"><p class="type-row__meta"><b>說明文字</b><span>常規 · 16px（最小 15px）</span></p><p style="font-size:1rem;color:var(--muted)">黃太，72 歲　·　2026/10/17</p></div>
-      </div>
+    <div class="ds-group">
+      <h3 class="ds-group__h">固定色值</h3>
+      <p class="ds-group__lead">樣式表內直接寫下的色值，由 style.css 即時讀取。大多是設計變數加上透明度；新的樣式請改用設計變數。</p>
+      <table class="ds-table" id="ds-hard"><thead><tr><th scope="col">色值</th><th scope="col">等於</th><th scope="col">用在</th></tr></thead><tbody></tbody></table>
     </div>
 
-    <div class="ds__block">
-      <h3 class="ds__h">按鈕狀態</h3>
-      <div class="states">
-        <div class="states__col"><p class="states__label">預設</p>
-          <span class="btn btn--filled"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span>
-          <span class="btn"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
-        <div class="states__col"><p class="states__label">懸停</p>
-          <span class="btn btn--filled is-hover"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span>
-          <span class="btn is-hover"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
-        <div class="states__col"><p class="states__label">鍵盤焦點</p>
-          <span class="btn btn--filled is-focus"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span>
-          <span class="btn is-focus"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
-        <div class="states__col"><p class="states__label">停用</p>
-          <span class="btn btn--filled is-disabled"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span>
-          <span class="btn is-disabled"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
-      </div>
-      <p class="ds__note">懸停時按鈕填滿主色，文字向上翻轉，箭頭由右滑出再由左滑入（0.5 秒）。按下時縮小至 97%。按鈕高度 56px。</p>
+    <div class="ds-group">
+      <h3 class="ds-group__h">對比度</h3>
+      <p class="ds-group__lead">按 WCAG 2.2 的公式即時計算。正文要達 4.5:1；大字和圖形（例如焦點框）要達 3:1；純裝飾不設要求。</p>
+      <table class="ds-table" id="ds-contrast"><thead><tr><th scope="col">樣本</th><th scope="col">前景 / 背景</th><th scope="col">對比</th><th scope="col">結果</th><th scope="col">用途</th></tr></thead><tbody></tbody></table>
+      <ul class="ds-dd">
+        <li class="ds-dd__do"><span class="ds-dd__k">要</span>黃色和天藍底只配黑色字。</li>
+        <li class="ds-dd__dont"><span class="ds-dd__k">不要</span>淺藍、水印藍、線條色和品牌灰 #939598 不可用來寫文字；不要用粉紅或其他品牌以外的顏色。</li>
+      </ul>
     </div>
   </div>
 </section>
+
+<!-- 02 Type -->
+<section class="ds-sec ds-sec--white" id="type" aria-labelledby="type-title">
+  <div class="wrap">
+    <div class="sh">
+      <p class="sh__eyebrow">02</p>
+      <h2 class="sh__title" id="type-title"><span class="mask"><span>字體與字級</span></span></h2>
+      <p class="sh__desc">中文用 Noto Sans HK 和 Noto Sans SC，英文正文用 Red Hat Text，數字和英文標題用 Red Hat Display。最小 15px。</p>
+    </div>
+
+    <div class="ds-group">
+      <h3 class="ds-group__h">字體家族</h3>
+      <p class="ds-group__lead">本頁目前的正文字體：<span data-font-now>Noto Sans HK</span></p>
+      <ul class="ds-fonts">
+        <li class="ds-font"><p class="ds-font__big" style="font-family:'Noto Sans HK'" lang="zh-Hant">健康樂齡</p><p class="ds-font__name">Noto Sans HK</p><p class="ds-font__use">繁體中文的標題和正文</p><p class="ds-font__w" style="font-family:'Noto Sans HK'"><span style="font-weight:400">400</span><span style="font-weight:500">500</span><span style="font-weight:700">700</span><span style="font-weight:900">900</span></p></li>
+        <li class="ds-font"><p class="ds-font__big" style="font-family:'Noto Sans SC'" lang="zh-Hans">健康乐龄</p><p class="ds-font__name">Noto Sans SC</p><p class="ds-font__use">简体中文的標題和正文</p><p class="ds-font__w" style="font-family:'Noto Sans SC'"><span style="font-weight:400">400</span><span style="font-weight:500">500</span><span style="font-weight:700">700</span><span style="font-weight:900">900</span></p></li>
+        <li class="ds-font"><p class="ds-font__big" style="font-family:'Red Hat Text'" lang="en">Healthy ageing</p><p class="ds-font__name">Red Hat Text</p><p class="ds-font__use">英文正文</p><p class="ds-font__w" style="font-family:'Red Hat Text'"><span style="font-weight:400">400</span><span style="font-weight:500">500</span><span style="font-weight:700">700</span></p></li>
+        <li class="ds-font"><p class="ds-font__big" style="font-family:'Red Hat Display';font-weight:900">128 · 2031</p><p class="ds-font__name">Red Hat Display</p><p class="ds-font__use">數字、編號和英文標題</p><p class="ds-font__w" style="font-family:'Red Hat Display'"><span style="font-weight:700">700</span><span style="font-weight:900">900</span></p></li>
+      </ul>
+    </div>
+
+    <div class="ds-group">
+      <h3 class="ds-group__h">字級</h3>
+      <p class="ds-group__lead">每種文字用固定的 class；字級、字重和行距都跟着 class，不要另外寫。</p>
+      <div class="ds-types">
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">標語</h4><code class="ds-code">.hero__slogan</code><p class="ds-type__use">首頁大圖底部的馬會藍大字，只作裝飾。</p></div><div class="ds-type__sample ds-type__sample--paper"><p class="hero__slogan" data-t="ty-slogan">健康樂齡，齊齊行動！</p></div><dl class="ds-chips" data-of="ty-slogan" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">頁面大標題</h4><code class="ds-code">.hero__h1</code><p class="ds-type__use">每頁一個 h1，用黑色。</p></div><div class="ds-type__sample"><p class="hero__h1" data-t="ty-h1">健康生活，<em>由今天開始。</em></p></div><dl class="ds-chips" data-of="ty-h1" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">大標題上的短句</h4><code class="ds-code">.hero__sub</code><p class="ds-type__use">放在 h1 上方的一句，用黑色。</p></div><div class="ds-type__sample"><p class="hero__sub" data-t="ty-sub">活得健康，走得更遠。</p></div><dl class="ds-chips" data-of="ty-sub" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">區塊標題</h4><code class="ds-code">.sh__title</code><p class="ds-type__use">每個區塊一個 h2。</p></div><div class="ds-type__sample"><p class="sh__title" data-t="ty-sh">從日常出發，探索健康生活。</p></div><dl class="ds-chips" data-of="ty-sh" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">宣言大字</h4><code class="ds-code">.statement__big</code><p class="ds-type__use">關於計劃的一段大字，捲動時逐字變深。</p></div><div class="ds-type__sample"><p class="statement__big" data-t="ty-big">活得健康，走得更遠。</p></div><dl class="ds-chips" data-of="ty-big" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">頁腳標題</h4><code class="ds-code">.ft__h</code><p class="ds-type__use">藍色頁腳頂部的大字。</p></div><div class="ds-type__sample ds-type__sample--blue"><p class="ft__h" data-t="ty-ft">健康生活，由今天開始。</p></div><dl class="ds-chips" data-of="ty-ft" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">圖片區標題</h4><code class="ds-code">.report__title</code><p class="ds-type__use">全幅相片上的白色標題。</p></div><div class="ds-type__sample ds-type__sample--dark"><p class="report__title" data-t="ty-report">一步一步，陪你保持健康。</p></div><dl class="ds-chips" data-of="ty-report" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">直排大字</h4><code class="ds-code">.report__vertical p</code><p class="ds-type__use">圖片區右邊的天藍色直排大字；英文版改為橫排。</p></div><div class="ds-type__sample ds-type__sample--dark"><div class="report__vertical"><p data-t="ty-vert">每一步，</p></div></div><dl class="ds-chips" data-of="ty-vert" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">合作卡標題</h4><code class="ds-code">.partner-cta__title</code><p class="ds-type__use">社區夥伴卡的標題。</p></div><div class="ds-type__sample"><p class="partner-cta__title" data-t="ty-cta">給社區中心及夥伴</p></div><dl class="ds-chips" data-of="ty-cta" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">大型選單標題</h4><code class="ds-code">.mega__title</code><p class="ds-type__use">大型選單左邊的標題。</p></div><div class="ds-type__sample"><p class="mega__title" data-t="ty-mega">專家解答</p></div><dl class="ds-chips" data-of="ty-mega" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">數字</h4><code class="ds-code">.num__value</code><p class="ds-type__use">數字用 Red Hat Display；單位用正文字體。</p></div><div class="ds-type__sample"><p class="num__value" data-t="ty-num">128<small>間</small></p></div><dl class="ds-chips" data-of="ty-num" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">區塊小標</h4><code class="ds-code">.sh__eyebrow</code><p class="ds-type__use">標題上方的分類字，前面有 32px 短線。同款：.statement__label、.report__label、.partner-cta__label。</p></div><div class="ds-type__sample"><p class="sh__eyebrow" data-t="ty-eyebrow">健康樂齡</p></div><dl class="ds-chips" data-of="ty-eyebrow" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">卡片標題（大）</h4><code class="ds-code">.expert__title</code><p class="ds-type__use">問答卡的標題。同款：.step__name。</p></div><div class="ds-type__sample"><p class="expert__title" data-t="ty-xtitle">怎樣減低在家跌倒的風險？</p></div><dl class="ds-chips" data-of="ty-xtitle" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">卡片標題</h4><code class="ds-code">.topic__name</code><p class="ds-type__use">主題卡的標題。同款：.story__title、.news-col__title。</p></div><div class="ds-type__sample"><p class="topic__name" data-t="ty-topic">活動能力與運動</p></div><dl class="ds-chips" data-of="ty-topic" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">列表標題</h4><code class="ds-code">.row__title</code><p class="ds-type__use">活動及消息列表每一行的標題。</p></div><div class="ds-type__sample"><p class="row__title" data-t="ty-row">星期六晨早步行小組</p></div><dl class="ds-chips" data-of="ty-row" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">正文</h4><code class="ds-code">body · .sh__desc</code><p class="ds-type__use">所有正文的基本字級。</p></div><div class="ds-type__sample"><p data-t="ty-body">八個健康主題，每篇都附有長者容易跟着做的小貼士。</p></div><dl class="ds-chips" data-of="ty-body" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">長正文</h4><code class="ds-code">.statement__body</code><p class="ds-type__use">較長的介紹段落，行距較鬆。</p></div><div class="ds-type__sample"><p class="statement__body" data-t="ty-long">八個健康主題，每篇都附有長者容易跟着做的小貼士。</p></div><dl class="ds-chips" data-of="ty-long" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">卡片正文</h4><code class="ds-code">.expert__a</code><p class="ds-type__use">卡片內的說明。同款：.step__text。</p></div><div class="ds-type__sample"><p class="expert__a" data-t="ty-card">蛋白質有助保持肌肉力量。不少長者攝取不足，早餐尤其明顯。</p></div><dl class="ds-chips" data-of="ty-card" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">說明文字</h4><code class="ds-code">.row__meta</code><p class="ds-type__use">日期、時間、人名。同款：.num__note、.story__meta。</p></div><div class="ds-type__sample"><p class="row__meta" data-t="ty-meta">黃太，72 歲　·　2026/10/17</p></div><dl class="ds-chips" data-of="ty-meta" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">標籤</h4><code class="ds-code">.tag</code><p class="ds-type__use">分類標籤，是網站最小的字。</p></div><div class="ds-type__sample"><p><span class="tag" data-t="ty-tag">活動能力與運動</span></p></div><dl class="ds-chips" data-of="ty-tag" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">主選單</h4><code class="ds-code">.hd__nav a</code><p class="ds-type__use">頁首的七個主項目。</p></div><div class="ds-type__sample"><div class="hd__nav ds-force"><a data-t="ty-nav">健康樂齡</a></div></div><dl class="ds-chips" data-of="ty-nav" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">按鈕文字</h4><code class="ds-code">.btn</code><p class="ds-type__use">所有膠囊按鈕。</p></div><div class="ds-type__sample"><span class="btn" data-t="ty-btn"><span class="btn__txt">所有活動</span></span></div><dl class="ds-chips" data-of="ty-btn" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">編號</h4><code class="ds-code">.step__no · .topic__no · .expert__q</code><p class="ds-type__use">步驟、主題和問答的編號。</p></div><div class="ds-type__sample ds-type__sample--row"><p class="step__no" data-t="ty-stepno">01</p><p class="topic__no">01</p><p class="expert__q">Q.</p></div><dl class="ds-chips" data-of="ty-stepno" data-rows="type"></dl></div>
+        <div class="ds-type"><div class="ds-type__meta"><h4 class="ds-type__name">標誌文字</h4><code class="ds-code">.hd__logo-text</code><p class="ds-type__use">頁首標誌旁的 MHAP 和計劃名稱。</p></div><div class="ds-type__sample"><span class="hd__logo-text"><b data-t="ty-logo">MHAP</b><span>多元健康樂齡計劃</span></span></div><dl class="ds-chips" data-of="ty-logo" data-rows="type"></dl></div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <h3 class="ds-group__h">三種字體大小</h3>
+      <p class="ds-group__lead">讀者可在頁首選擇字體大小。整頁以 rem 放大，標題的 clamp() 也乘上 --fs。</p>
+      <ul class="ds-sizes">
+        <li data-fs="1" data-size="m"><p class="ds-sizes__name">標準字體</p><p class="ds-sizes__pct">100%</p><p class="ds-sizes__sample">健康生活，由今天開始。</p><p class="ds-sizes__v">正文 <b data-fs-body>18px</b> · 區塊標題 <b data-fs-h2>44px</b></p></li>
+        <li data-fs="1.125" data-size="l"><p class="ds-sizes__name">較大字體</p><p class="ds-sizes__pct">112.5%</p><p class="ds-sizes__sample">健康生活，由今天開始。</p><p class="ds-sizes__v">正文 <b data-fs-body>20.3px</b> · 區塊標題 <b data-fs-h2>44px</b></p></li>
+        <li data-fs="1.25" data-size="xl"><p class="ds-sizes__name">最大字體</p><p class="ds-sizes__pct">125%</p><p class="ds-sizes__sample">健康生活，由今天開始。</p><p class="ds-sizes__v">正文 <b data-fs-body>22.5px</b> · 區塊標題 <b data-fs-h2>44px</b></p></li>
+      </ul>
+      <p class="ds-note"><a class="ds-link" href="#dropdowns">在「組件」部分用字體大小選單試試</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Space -->
+<section class="ds-sec ds-sec--white" id="space" aria-labelledby="space-title">
+  <div class="wrap">
+    <div class="sh">
+      <p class="sh__eyebrow">03</p>
+      <h2 class="sh__title" id="space-title"><span class="mask"><span>間距及版面</span></span></h2>
+      <p class="sh__desc">內容最闊 1216px，左右留白隨畫面闊度變化；區塊、標題和卡片之間用固定的間距。</p>
+    </div>
+
+    <div class="ds-group">
+      <h3 class="ds-group__h">版面</h3>
+      <p class="ds-group__lead">所有內容放在 .wrap 之內。下圖是你現在的畫面。</p>
+      <div class="ds-layout" id="ds-layout" aria-hidden="true">
+        <div class="ds-layout__bar"><span data-lay="side"><b data-lay="s"></b></span><span data-lay="content" class="ds-layout__c"><b data-lay="c"></b></span><span data-lay="side2"><b data-lay="s2"></b></span></div>
+        <p class="ds-layout__w">畫面闊度 <b data-lay="w"></b></p>
+      </div>
+      <div class="ds-cols">
+        <table class="ds-spec" data-rows="內容最大闊度|--max|bp:--max@:root;左右留白|--pad|bp:--pad@:root;頁首高度|--header-h|bp:--header-h@:root;區塊上下留白|.section|bp:padding-top@pr-section;區塊標題下方|.sh|bp:margin-bottom@pr-sh;標題與底線之間|.sh|bp:padding-bottom@pr-sh;「所有…」按鈕上方|.section-foot|bp:margin-top@pr-foot;頁首左右內距|.hd__bar|bp:padding-left@pr-hdbar"><tbody></tbody></table>
+        <ul class="ds-dd">
+          <li class="ds-dd__do"><span class="ds-dd__k">要</span>新的區塊用 .section 和 .wrap，標題用 .sh。</li>
+          <li class="ds-dd__dont"><span class="ds-dd__k">不要</span>不要為個別區塊另訂左右留白。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <h3 class="ds-group__h">間距</h3>
+      <p class="ds-group__lead">網站用到的間距，由小至大（1440px 畫面）。</p>
+      <ul class="ds-space" id="ds-space"></ul>
+    </div>
+
+    <div class="ds-group">
+      <h3 class="ds-group__h">網格</h3>
+      <p class="ds-group__lead">每種卡片排列的欄數和間距；畫面收窄時欄數減少。</p>
+      <table class="ds-table ds-table--grid" data-rows="數字|.numbers__grid|bp:grid-template-columns@pr-numgrid|bp:gap@pr-numgrid;主題卡|.topics|bp:grid-template-columns@pr-topics|bp:gap@pr-topics;問答卡|.experts|bp:grid-template-columns@pr-experts|bp:gap@pr-experts;步驟卡|.steps|bp:grid-template-columns@pr-steps|bp:gap@pr-steps;活動及消息|.news-grid|bp:grid-template-columns@pr-newsgrid|bp:gap@pr-newsgrid;資源格|.tiles|bp:grid-template-columns@pr-tiles|bp:gap@pr-tiles;標誌卡|.logos|bp:grid-template-columns@pr-logos|bp:gap@pr-logos;合作卡|.partner-cta|bp:grid-template-columns@pr-pcta|bp:gap@pr-pcta;頁腳網站地圖|.ft__map|bp:grid-template-columns@pr-ftmap|bp:gap@pr-ftmap"><thead><tr><th scope="col">版面</th><th scope="col">欄數</th><th scope="col">間距</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="ds-cols ds-cols--top">
+      <div class="ds-group">
+        <h3 class="ds-group__h">圓角</h3>
+        <p class="ds-group__lead">相片 6px，白卡 8px，按鈕是膠囊形。</p>
+        <ul class="ds-radii" id="ds-radii"></ul>
+      </div>
+      <div class="ds-group">
+        <h3 class="ds-group__h">陰影</h3>
+        <p class="ds-group__lead">只在浮起的東西上用：懸停的卡片、清單、選單和浮動按鈕。</p>
+        <ul class="ds-shadows" id="ds-shadows"></ul>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <h3 class="ds-group__h">斷點</h3>
+      <p class="ds-group__lead">樣式表內所有的斷點（即時讀取）。你現在的畫面闊度：<b data-now-width>—</b></p>
+      <table class="ds-table" id="ds-bps"><thead><tr><th scope="col">畫面闊度</th><th scope="col">變化</th><th scope="col">目前</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="ds-group">
+      <h3 class="ds-group__h">主選單間距規則</h3>
+      <p class="ds-group__lead">七個主項目平均分佈，項目之間最少 24px；放不下時改用選單按鈕。</p>
+      <div class="ds-navrule" aria-hidden="true">
+        <span class="ds-navrule__item">健康樂齡</span><span class="ds-navrule__pad"><b data-nav="pad">10px</b></span><span class="ds-navrule__gap"><b data-nav="gap">4px</b></span><span class="ds-navrule__pad"><b data-nav="pad">10px</b></span><span class="ds-navrule__item">專家解答</span>
+      </div>
+      <table class="ds-spec ds-spec--narrow"><tbody>
+        <tr><th scope="row">最少間距</th><td><span data-nav="min">24px</span>（10 + 4 + 10）</td></tr>
+        <tr><th scope="row">主選單最闊</th><td><span data-nav="basis">700px</span> · English <span data-nav="basis-en">865px</span></td></tr>
+        <tr><th scope="row">選單按鈕</th><td>中文 ≤ 1200px · English ≤ 1519px</td></tr>
+        <tr><th scope="row">字體大小按鈕只顯示 AA</th><td>中文 ≤ 1365px · English ≤ 1679px</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Buttons -->
+<section class="ds-sec ds-sec--white" id="buttons" aria-labelledby="buttons-title">
+  <div class="wrap">
+    <div class="sh">
+      <p class="sh__eyebrow">04</p>
+      <h2 class="sh__title" id="buttons-title"><span class="mask"><span>按鈕</span></span></h2>
+      <p class="sh__desc">膠囊按鈕用於行動，圓形圖示按鈕用於工具，文字連結用於選單。狀態由網站本身的 CSS 套用。</p>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">實心按鈕</h3><code class="ds-code">.btn.btn--filled</code><p class="ds-item__when">每個區塊最重要的一個行動。一個區塊最多一個。</p></div>
+      <div class="ds-states" aria-hidden="true">
+        <div class="ds-state"><p class="ds-state__label">預設</p><span class="btn btn--filled"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">懸停</p><span class="btn btn--filled" data-state="hover" data-t="s-filled-h"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">鍵盤焦點</p><span class="btn btn--filled" data-state="focus"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">按下</p><span class="btn btn--filled" data-state="press"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">停用</p><span class="btn btn--filled is-disabled"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+      </div>
+      <div class="ds-try"><p class="ds-try__label">試用</p><button class="btn btn--filled" type="button" data-t="b-filled"><span class="btn__txt">了解計劃如何運作</span><span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></button></div>
+      <table class="ds-spec" data-of="b-filled" data-rows="高度||bp:min-height;左右內距||bp:padding-left;圓角||cs:border-radius;邊框||cs:border;底色||cs:background-color;文字||cs:color;字級 · 字重 · 行距||font;文字與箭頭之間||cs:column-gap;箭頭||bp:width@b-filled-arrow;懸停底色||cs:background-color@s-filled-h"><tbody>
+        <tr><th scope="row">懸停</th><td>底色轉深藍，文字向上翻轉，箭頭由右滑出再由左滑入（0.5 秒）。</td></tr>
+        <tr><th scope="row">鍵盤焦點</th><td>4px 黃色外框，相距 3px。</td></tr>
+        <tr><th scope="row">按下</th><td>縮小至 97%。</td></tr>
+        <tr><th scope="row">停用</th><td>透明度 40%，不能點擊；用 disabled 或 .is-disabled。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">外框按鈕</h3><code class="ds-code">.btn</code><p class="ds-item__when">次要行動和「所有…」連結；可以和實心按鈕並排。</p></div>
+      <div class="ds-states" aria-hidden="true">
+        <div class="ds-state"><p class="ds-state__label">預設</p><span class="btn"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">懸停</p><span class="btn" data-state="hover" data-t="s-out-h"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">鍵盤焦點</p><span class="btn" data-state="focus"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">按下</p><span class="btn" data-state="press"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">停用</p><span class="btn is-disabled"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+      </div>
+      <div class="ds-try"><p class="ds-try__label">試用</p><button class="btn" type="button" data-t="b-out"><span class="btn__txt">所有活動</span><span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></button></div>
+      <table class="ds-spec" data-of="b-out" data-rows="高度||bp:min-height;左右內距||bp:padding-left;圓角||cs:border-radius;邊框||cs:border;底色||cs:background-color;文字||cs:color;字級 · 字重 · 行距||font;懸停底色||cs:background-color@s-out-h;懸停文字||cs:color@s-out-h"><tbody>
+        <tr><th scope="row">懸停</th><td>填滿主色藍，文字變白，文字翻轉，箭頭穿過（0.5 秒）。</td></tr>
+        <tr><th scope="row">鍵盤焦點 · 按下 · 停用</th><td>與實心按鈕相同。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">白框按鈕</h3><code class="ds-code">.btn.btn--white</code><p class="ds-item__when">放在藍色或相片背景上，例如頁腳和圖片區。</p></div>
+      <div class="ds-states ds-states--blue" aria-hidden="true">
+        <div class="ds-state"><p class="ds-state__label">預設</p><span class="btn btn--white"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">懸停</p><span class="btn btn--white" data-state="hover" data-t="s-white-h"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">鍵盤焦點</p><span class="btn btn--white" data-state="focus"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">按下</p><span class="btn btn--white" data-state="press"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+        <div class="ds-state"><p class="ds-state__label">停用</p><span class="btn btn--white is-disabled"><span class="btn__txt">按鈕文字</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+      </div>
+      <div class="ds-try ds-try--blue"><p class="ds-try__label">試用</p><button class="btn btn--white" type="button" data-t="b-white"><span class="btn__txt">了解四個步驟</span><span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></button></div>
+      <table class="ds-spec" data-of="b-white" data-rows="高度||bp:min-height;邊框||cs:border;底色||cs:background-color;文字||cs:color;懸停底色||cs:background-color@s-white-h;懸停文字||cs:color@s-white-h"><tbody>
+        <tr><th scope="row">懸停</th><td>變成白底藍字。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">圓形圖示按鈕</h3><code class="ds-code">.icon-btn</code><p class="ds-item__when">只有圖示的工具：搜尋、選單、輪播箭頭。一定要有 aria-label。</p></div>
+      <div class="ds-states" aria-hidden="true">
+        <div class="ds-state"><p class="ds-state__label">預設</p><span class="icon-btn"><svg class="icon"><use href="icons.svg#magnifying-glass"/></svg></span></div>
+        <div class="ds-state"><p class="ds-state__label">懸停</p><span class="icon-btn" data-state="hover" data-t="s-icon-h"><svg class="icon"><use href="icons.svg#magnifying-glass"/></svg></span></div>
+        <div class="ds-state"><p class="ds-state__label">鍵盤焦點</p><span class="icon-btn" data-state="focus"><svg class="icon"><use href="icons.svg#magnifying-glass"/></svg></span></div>
+        <div class="ds-state"><p class="ds-state__label">按下</p><p class="ds-state__none">沒有按下效果</p></div>
+        <div class="ds-state"><p class="ds-state__label">停用</p><p class="ds-state__none">沒有停用狀態</p></div>
+      </div>
+      <div class="ds-try"><p class="ds-try__label">試用</p><button class="icon-btn" type="button" aria-label="搜尋" data-t="b-icon"><svg class="icon" aria-hidden="true"><use href="icons.svg#magnifying-glass"/></svg></button><span class="arrows"><button class="icon-btn" type="button" aria-label="下一個故事" data-t="b-arrow"><svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg></button></span></div>
+      <table class="ds-spec" data-of="b-icon" data-rows="尺寸||bp:width;輪播箭頭尺寸|.arrows button|bp:width@b-arrow;圖示||bp:width@b-icon-svg;邊框||cs:border;圓角||cs:border-radius;懸停底色||cs:background-color@s-icon-h"><tbody>
+        <tr><th scope="row">懸停</th><td>填滿主色藍，圖示變白。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">下拉按鈕</h3><code class="ds-code">.pick__btn</code><p class="ds-item__when">打開字體大小或語言的短清單。開啟時 aria-expanded="true"。</p></div>
+      <div class="ds-states" aria-hidden="true">
+        <div class="ds-state"><p class="ds-state__label">預設</p><span class="pick__btn"><svg class="icon pick__globe"><use href="icons.svg#globe-simple"/></svg><span>繁</span><svg class="icon pick__caret"><use href="icons.svg#caret-right"/></svg></span></div>
+        <div class="ds-state"><p class="ds-state__label">懸停</p><span class="pick__btn" data-state="hover"><svg class="icon pick__globe"><use href="icons.svg#globe-simple"/></svg><span>繁</span><svg class="icon pick__caret"><use href="icons.svg#caret-right"/></svg></span></div>
+        <div class="ds-state"><p class="ds-state__label">開啟</p><span class="pick__btn" data-state="open" data-t="s-pick-open"><svg class="icon pick__globe"><use href="icons.svg#globe-simple"/></svg><span>繁</span><svg class="icon pick__caret"><use href="icons.svg#caret-right"/></svg></span></div>
+        <div class="ds-state"><p class="ds-state__label">鍵盤焦點</p><span class="pick__btn" data-state="focus"><svg class="icon pick__globe"><use href="icons.svg#globe-simple"/></svg><span>繁</span><svg class="icon pick__caret"><use href="icons.svg#caret-right"/></svg></span></div>
+        <div class="ds-state"><p class="ds-state__label">停用</p><p class="ds-state__none">沒有停用狀態</p></div>
+      </div>
+      <table class="ds-spec" data-of="b-pick" data-rows="高度||bp:height@b-pick;內距||cs:padding@b-pick;邊框||cs:border@b-pick;圓角||cs:border-radius@b-pick;字級 · 字重 · 行距||font@b-pick;開啟底色||cs:background-color@s-pick-open"><tbody>
+        <tr><th scope="row">開啟</th><td>填滿主色藍；箭嘴由向下轉為向上。</td></tr>
+        <tr><th scope="row">試用</th><td>頁首的語言按鈕，以及「組件」部分的字體大小選單。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">返回頁頂</h3><code class="ds-code">.to-top</code><p class="ds-item__when">捲動超過一個畫面後在右下角出現；手機上是 52px 圓形，文字留給讀屏軟件。</p></div>
+      <div class="ds-states" aria-hidden="true">
+        <div class="ds-state"><p class="ds-state__label">預設</p><span class="to-top ds-static"><svg class="icon"><use href="icons.svg#caret-right"/></svg><span class="to-top__txt">返回頁頂</span></span></div>
+        <div class="ds-state"><p class="ds-state__label">懸停</p><span class="to-top ds-static" data-state="hover" data-t="s-top-h"><svg class="icon"><use href="icons.svg#caret-right"/></svg><span class="to-top__txt">返回頁頂</span></span></div>
+        <div class="ds-state"><p class="ds-state__label">鍵盤焦點</p><span class="to-top ds-static" data-state="focus"><svg class="icon"><use href="icons.svg#caret-right"/></svg><span class="to-top__txt">返回頁頂</span></span></div>
+        <div class="ds-state"><p class="ds-state__label">按下</p><p class="ds-state__none">沒有按下效果</p></div>
+        <div class="ds-state"><p class="ds-state__label">停用</p><p class="ds-state__none">沒有停用狀態</p></div>
+      </div>
+      <table class="ds-spec" data-of="b-totop" data-rows="高度||bp:min-height@b-totop;闊度||bp:width@b-totop;離畫面邊緣||bp:right@b-totop;邊框||cs:border@b-totop;陰影||cs:box-shadow@b-totop;字級 · 字重 · 行距||font@b-totop;懸停底色||cs:background-color@s-top-h"><tbody>
+        <tr><th scope="row">出現</th><td>捲動超過 0.8 個畫面後淡入並上移 12px（0.5 秒）。</td></tr>
+        <tr><th scope="row">試用</th><td>向下捲動本頁，右下角就會出現。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">文字連結</h3><code class="ds-code">.hd__nav a · .ft__map a</code><p class="ds-item__when">頁首的主項目和頁腳的網站地圖。懸停和目前頁面時加 2px 底線。</p></div>
+      <div class="ds-states" aria-hidden="true">
+        <div class="ds-state"><p class="ds-state__label">預設</p><div class="hd__nav ds-force"><a>健康樂齡</a></div></div>
+        <div class="ds-state"><p class="ds-state__label">懸停 · 目前</p><div class="hd__nav ds-force"><a class="is-active" data-t="s-nav-on">健康樂齡</a></div></div>
+        <div class="ds-state"><p class="ds-state__label">鍵盤焦點</p><div class="hd__nav ds-force"><a data-state="focus">健康樂齡</a></div></div>
+        <div class="ds-state ds-state--blue"><p class="ds-state__label">頁腳</p><div class="ft__map ds-force"><a>資源</a></div></div>
+        <div class="ds-state ds-state--blue"><p class="ds-state__label">頁腳懸停</p><div class="ft__map ds-force"><a class="ds-hover">資源</a></div></div>
+      </div>
+      <table class="ds-spec" data-of="ty-nav" data-rows="主選單字||font@ty-nav;主選單內距|.hd__nav a|cs:padding@ty-nav;目前頁面顏色||cs:color@s-nav-on;頁腳連結字|.ft__map a|font@c-ftlink;頁腳連結內距||cs:padding@c-ftlink"><tbody>
+        <tr><th scope="row">底線</th><td>2px，由左至右畫出（0.5 秒）；移開時由右收回。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">跳至主要內容</h3><code class="ds-code">.skip</code><p class="ds-item__when">每頁第一個連結，平時隱藏；按 Tab 時在左上角出現。</p></div>
+      <div class="ds-demo"><span class="skip ds-static" data-t="b-skip">跳至主要內容</span></div>
+      <table class="ds-spec" data-of="b-skip" data-rows="底色||cs:background-color;文字||cs:color;內距||cs:padding;圓角||cs:border-radius;字重||cs:font-weight"><tbody>
+        <tr><th scope="row">出現</th><td>取得焦點時由畫面頂外移到頂部 16px。</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- 05 Components -->
+<section class="ds-sec ds-sec--white" id="components" aria-labelledby="components-title">
+  <div class="wrap">
+    <div class="sh">
+      <p class="sh__eyebrow">05</p>
+      <h2 class="sh__title" id="components-title"><span class="mask"><span>組件</span></span></h2>
+      <p class="sh__desc">頁首、選單、下拉選單、搜尋、標籤、數字、輪播控制、跑馬燈、游標圈和頁腳。預覽與網站用同一套 CSS。</p>
+    </div>
+
+    <div class="ds-item ds-item--wide">
+      <div class="ds-item__head"><h3 class="ds-item__name">頁首</h3><code class="ds-code">.hd</code><p class="ds-item__when">每頁頂部：標誌、七個主項目、字體大小、語言和搜尋。向下捲動時收起，向上捲動時出現。</p></div>
+      <p class="ds-cap">預覽：與網站相同的樣式和斷點（捲動後的白色狀態），在此不能操作。</p>
+      <div class="ds-bleed ds-hdpv" inert>
+        <div class="hd__bar" data-t="c-hdbar">
+          <span class="hd__logo"><img src="img/hkjc-logo-hd.svg" alt="" data-t="c-hdlogo"><span class="hd__logo-text"><b data-t="c-hdmhap">MHAP</b><span data-t="c-hdname">多元健康樂齡計劃</span></span></span>
+          <nav class="hd__nav" aria-label="主選單" data-t="c-hdnavbox"><ul><li><a class="is-active" data-t="c-hdnav">健康樂齡</a></li><li><a>專家解答</a></li><li><a>參與計劃</a></li><li><a>故事分享</a></li><li><a>資源</a></li><li><a>社區夥伴</a></li><li><a>關於我們</a></li></ul></nav>
+          <div class="hd__tools" data-t="c-hdtools">
+            <div class="pick pick--size"><button class="pick__btn" type="button" aria-expanded="false" aria-controls="pv-size"><span class="pick__aa" aria-hidden="true">A<span>A</span></span><span class="pick__label">字體</span><svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg></button><ul class="pick__list" id="pv-size" hidden><li><button type="button">標準字體</button></li></ul></div>
+            <div class="pick pick--lang"><button class="pick__btn" type="button" aria-expanded="false" aria-controls="pv-lang"><svg class="icon pick__globe" aria-hidden="true"><use href="icons.svg#globe-simple"/></svg><span class="pick__value" lang="zh-Hant">繁</span><svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg></button><ul class="pick__list" id="pv-lang" hidden><li><a href="ds.html" data-set-lang="hant" lang="zh-Hant"><span>繁體中文</span></a></li><li><a href="?lang=hans" data-set-lang="hans" lang="zh-Hans"><span>简体中文</span></a></li><li><a href="?lang=en" data-set-lang="en" lang="en"><span>English</span></a></li></ul></div>
+            <span class="icon-btn" aria-hidden="true"><svg class="icon"><use href="icons.svg#magnifying-glass"/></svg></span>
+            <span class="icon-btn hd__menu" aria-hidden="true"><svg class="icon"><use href="icons.svg#list"/></svg></span>
+          </div>
+        </div>
+      </div>
+      <div class="ds-cols">
+        <table class="ds-spec" data-of="c-hdbar" data-rows="高度||bp:height;左右內距||bp:padding-left;各部分之間||bp:column-gap;標誌圖片高度||bp:height@c-hdlogo;MHAP||font@c-hdmhap;計劃名稱||font@c-hdname;主選單||font@c-hdnav;主選單最闊||bp:flex-basis@c-hdnavbox;工具之間||bp:column-gap@c-hdtools"><tbody></tbody></table>
+        <table class="ds-spec"><tbody>
+          <tr><th scope="row">頁頂</th><td>透明，看到頁面的紙色。</td></tr>
+          <tr><th scope="row">捲動後</th><td>捲動 300px 後變白色（96%），底部一條線。</td></tr>
+          <tr><th scope="row">收起和出現</th><td>向下捲動超過半個畫面時收起，向上捲動時出現（0.6 秒）；選單或清單開啟時保持顯示。</td></tr>
+          <tr><th scope="row">選單按鈕</th><td>中文 ≤ 1200px · English ≤ 1519px</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div class="ds-item ds-item--wide">
+      <div class="ds-item__head"><h3 class="ds-item__name">大型選單</h3><code class="ds-code">.mega__panel</code><p class="ds-item__when">滑鼠移到或鍵盤移到主項目時打開，顯示該部分的頁面；不需要點擊。</p></div>
+      <p class="ds-cap">預覽：只在桌面顯示（中文 1201px 或以上，English 1520px 或以上）。</p>
+      <div class="ds-bleed ds-megapv" inert>
+        <div class="mega__panel is-active" data-t="c-mega">
+          <div class="mega__inner">
+            <div class="mega__head"><p class="mega__title">專家解答</p><p class="mega__desc" data-t="c-megadesc">物理治療師、營養師、心理學家以淺白文字解答常見問題。</p></div>
+            <ul class="mega__list" data-t="c-megalist">
+              <li style="--i:0"><a class="mega__item" data-t="c-megaitem"><div class="mega__pic" data-t="c-megapic"><img src="img/res-stretch-800.webp" alt=""></div><p class="mega__label" data-t="c-megalabel">所有專家解答</p></a></li>
+              <li style="--i:1"><a class="mega__item"><div class="mega__pic"><img src="img/topic-eat-800.webp" alt=""></div><p class="mega__label">按健康主題瀏覽</p></a></li>
+              <li style="--i:2"><a class="mega__item"><div class="mega__pic"><img src="img/portrait-smile-800.webp" alt=""></div><p class="mega__label">認識我們的專家</p></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="ds-cols">
+        <table class="ds-spec" data-of="c-mega" data-rows="內距||cs:padding;陰影||cs:box-shadow;說明||font@c-megadesc;項目闊度||bp:width@c-megaitem;相片高度||bp:height@c-megapic;相片圓角||cs:border-radius@c-megapic;項目之間||bp:column-gap@c-megalist;項目名稱||font@c-megalabel"><tbody></tbody></table>
+        <table class="ds-spec"><tbody>
+          <tr><th scope="row">開啟</th><td>0.5 秒淡入；項目由下而上出現，每個相隔 0.06 秒。</td></tr>
+          <tr><th scope="row">懸停</th><td>相片放大 1.06，名稱變藍。</td></tr>
+          <tr><th scope="row">關閉</th><td>滑鼠離開頁首、焦點離開或按 Esc。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">流動選單</h3><code class="ds-code">.mnav</code><p class="ds-item__when">較窄的畫面由選單按鈕打開，鋪滿整個畫面；語言和字體大小也在這裏。</p></div>
+      <div class="ds-demo ds-demo--center">
+        <div class="ds-phone" inert>
+          <div class="hd__bar"><span class="hd__logo"><img src="img/hkjc-logo-hd.svg" alt=""></span><span class="icon-btn hd__menu"><svg class="icon" aria-hidden="true"><use href="icons.svg#list"/></svg></span></div>
+          <nav class="mnav" aria-label="主選單（流動版）" data-t="c-mnav">
+            <a data-t="c-mnava">健康樂齡<svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg></a>
+            <a>專家解答<svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg></a>
+            <a>參與計劃<svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg></a>
+            <a>故事分享<svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg></a>
+            <a>資源<svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg></a>
+            <div class="mnav__tools">
+              <div class="lang lang--m"><a data-set-lang="hant" href="ds.html" lang="zh-Hant">繁</a><a data-set-lang="hans" href="?lang=hans" lang="zh-Hans">简</a><a data-set-lang="en" href="?lang=en" lang="en">EN</a></div>
+              <div class="size size--m"><span class="size__label" aria-hidden="true">字體</span><button type="button" aria-pressed="true">A</button><button type="button" aria-pressed="false">A</button><button type="button" aria-pressed="false">A</button></div>
+            </div>
+          </nav>
+        </div>
+      </div>
+      <table class="ds-spec" data-of="c-mnav" data-rows="底色||cs:background-color;文字||cs:color;項目||font@c-mnava;項目上下內距||cs:padding-top@c-mnava;分隔線||cs:border-bottom@c-mnava"><tbody>
+        <tr><th scope="row">開關</th><td>0.5 秒淡入淡出；按 Esc 或選擇項目後關閉。</td></tr>
+        <tr><th scope="row">目前</th><td>語言加底線；字體大小以白底藍字標示。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item" id="dropdowns">
+      <div class="ds-item__head"><h3 class="ds-item__name">下拉選單</h3><code class="ds-code">.pick</code><p class="ds-item__when">按一下按鈕打開短清單，不需要滑鼠懸停。按 Esc、按清單外或 Tab 離開都會關上。</p></div>
+      <div class="ds-demo ds-pickdemo">
+        <div class="ds-pickdemo__live">
+          <p class="ds-try__label">試用：改變本頁的字體大小</p>
+          <div class="pick pick--size">
+            <button class="pick__btn" type="button" aria-expanded="false" aria-controls="ds-pick-size" data-t="b-pick"><span class="pick__aa" aria-hidden="true">A<span>A</span></span><span class="pick__label">字體</span><svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg></button>
+            <ul class="pick__list" id="ds-pick-size" hidden>
+              <li><button type="button" data-size="m" aria-pressed="true"><span class="pick__a" aria-hidden="true">A</span><span>標準字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+              <li><button type="button" data-size="l" aria-pressed="false"><span class="pick__a pick__a--l" aria-hidden="true">A</span><span>較大字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+              <li><button type="button" data-size="xl" aria-pressed="false"><span class="pick__a pick__a--xl" aria-hidden="true">A</span><span>最大字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-pickdemo__static" aria-hidden="true">
+          <p class="ds-try__label">清單的狀態</p>
+          <ul class="pick__list ds-static" data-t="c-picklist">
+            <li><a aria-current="true" data-t="c-pickcur"><span lang="zh-Hant">繁體中文</span><svg class="icon pick__tick"><use href="icons.svg#check-circle"/></svg></a></li>
+            <li><a data-state="hover" data-t="c-pickhov"><span lang="zh-Hans">简体中文</span><svg class="icon pick__tick"><use href="icons.svg#check-circle"/></svg></a></li>
+            <li><a data-state="focus" data-t="c-pickfoc"><span lang="en">English</span><svg class="icon pick__tick"><use href="icons.svg#check-circle"/></svg></a></li>
+          </ul>
+          <p class="ds-statekey">由上至下：目前、懸停、鍵盤焦點</p>
+        </div>
+      </div>
+      <table class="ds-spec" data-of="c-picklist" data-rows="清單最少闊度||bp:min-width;內距||cs:padding;邊框||cs:border;圓角||cs:border-radius;陰影||cs:box-shadow;選項高度||bp:min-height@c-pickcur;選項||font@c-pickcur;選項圓角||cs:border-radius@c-pickcur;目前選項文字||cs:color@c-pickcur;懸停底色||cs:background-color@c-pickhov;選項焦點框||cs:outline@c-pickfoc"><tbody>
+        <tr><th scope="row">開啟</th><td>0.25 秒淡入並下移 6px；清單在按鈕下方 8px。</td></tr>
+        <tr><th scope="row">目前</th><td>藍色字加剔號；語言用 aria-current，字體大小用 aria-pressed。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">搜尋</h3><code class="ds-code">.search</code><p class="ds-item__when">資源區的搜尋欄；頁首的放大鏡按鈕會帶到這裏。輸入欄一定要有標籤（可以隱藏）。</p></div>
+      <div class="ds-demo ds-demo--block">
+        <form class="search" role="search" data-t="c-search">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#magnifying-glass"/></svg>
+          <label class="visually-hidden" for="ds-q">搜尋資源庫</label>
+          <input id="ds-q" type="search" placeholder="搜尋資源庫，例如「防跌」" data-t="c-sinput">
+          <button class="btn btn--filled" type="submit"><span class="btn__txt">搜尋</span></button>
+        </form>
+        <p class="ds-try__label ds-try__label--gap">鍵盤焦點</p>
+        <div class="search" data-state="focus" aria-hidden="true"><svg class="icon"><use href="icons.svg#magnifying-glass"/></svg><span class="ds-fake-input">搜尋資源庫，例如「防跌」</span><span class="btn btn--filled"><span class="btn__txt">搜尋</span></span></div>
+      </div>
+      <table class="ds-spec" data-of="c-search" data-rows="高度||rect;邊框||cs:border;圓角||cs:border-radius;內距||cs:padding;輸入文字||font@c-sinput"><tbody>
+        <tr><th scope="row">提示文字</th><td>--muted</td></tr>
+        <tr><th scope="row">鍵盤焦點</th><td>整個欄位外加 4px 黃色光暈（:focus-within）。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">區塊標題</h3><code class="ds-code">.sh</code><p class="ds-item__when">每個區塊的開頭：小標、h2 標題和一句說明，下面一條藍線。本頁每部分的開頭都用它。</p></div>
+      <div class="ds-demo ds-demo--block"><div class="sh" data-t="c-sh"><p class="sh__eyebrow">健康樂齡</p><p class="sh__title"><span class="mask"><span>從日常出發，探索健康生活。</span></span></p><p class="sh__desc">八個健康主題，每篇都附有長者容易跟着做的小貼士。</p></div></div>
+      <table class="ds-spec" data-of="c-sh" data-rows="欄數||bp:grid-template-columns;標題與說明之間||bp:column-gap;下方留白||bp:padding-bottom;與內容之間||bp:margin-bottom"><tbody>
+        <tr><th scope="row">底線</th><td>1.5px 主色藍，出場時由左至右畫出（1.2 秒）。</td></tr>
+        <tr><th scope="row">說明闊度</th><td>最多 460px；1080px 或以下排在標題下面。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">標籤</h3><code class="ds-code">.tag · .tag--line · .expert__role · .story__strip</code><p class="ds-item__when">分類用的小標籤，不可點擊。實心藍色用於活動，藍框用於消息，黃色用於專家身份，直條用於故事分類。</p></div>
+      <div class="ds-demo"><span class="tag" data-t="c-tag">活動能力與運動</span><span class="tag tag--line" data-t="c-tagl">專題</span><span class="expert__role" data-t="c-role">物理治療師</span><span class="ds-strip"><span class="story__strip" data-t="c-strip">長者心聲</span></span></div>
+      <table class="ds-spec" data-of="c-tag" data-rows="標籤||font;內距||cs:padding;圓角||cs:border-radius;底色||cs:background-color;藍框標籤邊框||cs:border@c-tagl;專家標籤底色||cs:background-color@c-role;專家標籤內距||cs:padding@c-role;直條尺寸||rect@c-strip;直條文字||font@c-strip"><tbody></tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">數字</h3><code class="ds-code">.num</code><p class="ds-item__when">計劃的重點數字：標題、圖示、數字和一句說明。數字之間有分隔線，最外兩邊沒有。</p></div>
+      <div class="ds-demo ds-demo--block"><div class="numbers__grid ds-numdemo">
+        <div class="num" data-t="c-num"><p class="num__label" data-t="c-numlabel">社區中心</p><svg class="num__icon" aria-hidden="true" focusable="false" data-t="c-numicon"><use href="icons.svg#buildings"/></svg><p class="num__value" data-t="c-numval"><span data-count="128">128</span><small>間</small></p><p class="num__note" data-t="c-numnote">就在你家附近</p></div>
+        <div class="num"><p class="num__label">計劃期間</p><svg class="num__icon" aria-hidden="true" focusable="false"><use href="icons.svg#calendar-blank"/></svg><p class="num__value num__value--text">2026–2031</p><p class="num__note">計劃推行年期</p></div>
+      </div></div>
+      <table class="ds-spec" data-of="c-num" data-rows="內距||cs:padding;分隔線||cs:border-right;標題||font@c-numlabel;圖示尺寸||bp:width@c-numicon;圖示顏色||cs:color@c-numicon;數字字級||bp:font-size@c-numval;數字字體||cs:font-family@c-numval;說明||font@c-numnote"><tbody>
+        <tr><th scope="row">動畫</th><td>進入畫面時由 0 數到目標數字（0.8 秒）。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">輪播控制</h3><code class="ds-code">.carousel__ui</code><p class="ds-item__when">故事輪播下方：上一個、下一個、暫停和頁數。輪播每 4 秒移動一次，可以暫停。</p></div>
+      <div class="ds-demo"><div class="carousel__ui ds-carouseldemo">
+        <div class="arrows" data-t="c-arrows">
+          <button class="icon-btn" type="button" data-demo-dir="-1" aria-label="上一個故事"><svg class="icon" aria-hidden="true"><use href="icons.svg#caret-left"/></svg></button>
+          <button class="icon-btn" type="button" data-demo-dir="1" aria-label="下一個故事" data-t="c-arrow"><svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg></button>
+          <button class="icon-btn carousel__pause" type="button" aria-pressed="false" aria-label="暫停故事輪播" data-t="c-pause"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <span class="count" data-t="c-countbox"><span data-t="c-count">1</span> / 3</span>
+        </div>
+      </div></div>
+      <table class="ds-spec" data-of="c-arrow" data-rows="箭頭按鈕||bp:width;按鈕之間||bp:column-gap@c-arrows;頁數||font@c-countbox"><tbody>
+        <tr><th scope="row">暫停</th><td>aria-pressed 表示狀態；圖示在暫停和播放之間切換。</td></tr>
+        <tr><th scope="row">自動播放</th><td>每 4 秒一張；滑鼠移入、鍵盤焦點或按暫停時停下；開啟減少動態效果時不會自動播放。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">首頁大圖和圖片區</h3><code class="ds-code">.hero · .report · .bubble</code><p class="ds-item__when">首頁第一屏和全幅相片區。字級見「字體與字級」；這裏列出其餘規格。</p></div>
+      <div class="ds-demo ds-demo--dark"><figure class="bubble" data-t="c-bubble"><img src="img/story-wong-800.webp" alt="" data-t="c-bubbleimg"><p data-t="c-bubblep">晨早步行讓我有動力早起，<br>沿路還有朋友傾偈。</p></figure></div>
+      <table class="ds-spec" data-of="c-bubble" data-rows="引言氣泡||font@c-bubblep;氣泡內距||cs:padding@c-bubblep;氣泡圓角||cs:border-radius@c-bubblep;頭像||rect@c-bubbleimg"><tbody>
+        <tr><th scope="row">首頁大圖高度</th><td>剛好一個畫面高（手機不設）；標題、按鈕和標語貼在底部，不用捲動就看到。</td></tr>
+        <tr><th scope="row">相片帶</th><td>相片高度隨畫面高度調整，150–360px，最多畫面寬度的 30%（闊高比 200 : 270；手機 140 × 190px），圓角 6px，旁邊直排說明；雙數相片下移相片高度的 38.5%；標題蓋住下排相片 40px。</td></tr>
+        <tr><th scope="row">彩帶</th><td>黃色 72px、天藍 56px 及 44px，圓頭線條。</td></tr>
+        <tr><th scope="row">圖片區</th><td>最少 780px 高；相片偏灰（灰度 55%、亮度 78%），上面加深藍漸層。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">跑馬燈</h3><code class="ds-code">.marquee</code><p class="ds-item__when">頁腳的大字標語，慢慢向左移動，只作裝飾（讀屏軟件略過）。</p></div>
+      <div class="ds-demo ds-demo--blue ds-marqueedemo"><div class="marquee" aria-hidden="true"><p data-t="c-marqueep">健康樂齡，齊齊行動！</p><p>健康樂齡，齊齊行動！</p></div></div>
+      <div class="ds-try"><button class="btn" type="button" data-marquee-toggle aria-pressed="false"><span class="btn__txt">暫停跑馬燈</span></button></div>
+      <table class="ds-spec" data-of="c-marqueep" data-rows="字級||bp:font-size;字重||cs:font-weight;顏色||cs:color;動畫||raw:animation"><tbody>
+        <tr><th scope="row">減少動態效果</th><td>停止移動。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item">
+      <div class="ds-item__head"><h3 class="ds-item__name">游標圈</h3><code class="ds-code">.stalker</code><p class="ds-item__when">滑鼠移到故事卡上時，寫着「查看」的藍色圓圈跟着游標。觸控裝置和減少動態效果時不顯示。</p></div>
+      <div class="ds-demo ds-demo--center"><div class="stalker ds-stalker-static" aria-hidden="true" data-t="c-stalker"><div class="stalker__circle" data-t="c-stalkerc">查看</div></div></div>
+      <table class="ds-spec" data-of="c-stalker" data-rows="尺寸||rect;底色||cs:background-color@c-stalkerc;文字||font@c-stalkerc;出現||raw:transition@c-stalkerc"><tbody>
+        <tr><th scope="row">試用</th><td>把滑鼠移到「卡片」部分的故事卡上。</td></tr>
+      </tbody></table>
+    </div>
+
+    <div class="ds-item ds-item--wide">
+      <div class="ds-item__head"><h3 class="ds-item__name">頁腳</h3><code class="ds-code">.ft</code><p class="ds-item__when">藍色頁腳：大字、兩個白框按鈕、網站地圖、跑馬燈、標誌和版權。</p></div>
+      <p class="ds-cap">預覽：與網站相同的樣式，在此不能操作。</p>
+      <div class="ds-bleed" inert>
+        <div class="ft" data-t="c-ft">
+          <div class="wrap ft__top" data-t="c-fttop">
+            <div><p class="ft__h">健康生活，<br>由今天開始。</p><div class="ft__cta"><span class="btn btn--white"><span class="btn__txt">了解計劃如何運作</span></span><span class="btn btn--white"><span class="btn__txt">開啟社區資源地圖</span></span></div></div>
+            <div class="ft__map" data-t="c-ftmap"><a data-t="c-ftlink">健康樂齡</a><a>資源</a><a>聯絡我們</a><a>專家解答</a><a>社區夥伴</a><a>私隱政策</a><a>參與計劃</a><a>關於我們</a><a>無障礙聲明</a><a>故事分享</a><a>設計系統</a><a>網站地圖</a></div>
+          </div>
+          <div class="marquee" aria-hidden="true"><p>健康樂齡，齊齊行動！</p><p>健康樂齡，齊齊行動！</p></div>
+          <div class="wrap ft__bar" data-t="c-ftbar"><span class="ft__logo" data-t="c-ftlogo"><img src="img/hkjc-logo-hd.svg" alt=""></span><span class="ft__logo"><img src="img/jcsphpc-logo.png" alt=""></span><p class="ft__copy" data-t="c-ftcopy">© 2026 香港中文大學賽馬會公共衞生及基層醫療學院</p></div>
+        </div>
+      </div>
+      <div class="ds-cols">
+        <table class="ds-spec" data-of="c-ft" data-rows="底色||cs:background-color;頂部內距||bp:padding-top@c-fttop;網站地圖欄數||bp:grid-template-columns@c-ftmap;連結之間||bp:gap@c-ftmap;標誌框||rect@c-ftlogo;版權||font@c-ftcopy;底部留白||bp:padding-bottom@c-ftbar"><tbody></tbody></table>
+        <table class="ds-spec"><tbody>
+          <tr><th scope="row">連結懸停</th><td>2px 白色底線由左至右畫出。</td></tr>
+          <tr><th scope="row">底部留白</th><td>預留返回頁頂按鈕的位置，頁底不會被遮住。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Cards -->
+<section class="ds-sec ds-sec--white" id="cards" aria-labelledby="cards-title">
+  <div class="wrap">
+    <div class="sh">
+      <p class="sh__eyebrow">06</p>
+      <h2 class="sh__title" id="cards-title"><span class="mask"><span>卡片</span></span></h2>
+      <p class="sh__desc">整張卡片都可以點擊。懸停時相片放大 1.06、標題變藍、箭頭穿過。相片圓角 6px，白卡圓角 8px。</p>
+    </div>
+
+    <div class="ds-item ds-item--wide">
+      <div class="ds-item__head"><h3 class="ds-item__name">主題卡</h3><code class="ds-code">.topic</code><p class="ds-item__when">八個健康主題。同一行卡片的底線高度相同，箭頭對齊標題第一行的右邊。</p></div>
+      <div class="ds-toggles" role="group" aria-label="顯示狀態"><button class="pick__btn" type="button" aria-pressed="false" data-show="hover" data-for="k-topic">顯示懸停狀態</button><button class="pick__btn" type="button" aria-pressed="false" data-show="focus" data-for="k-topic">顯示鍵盤焦點</button></div>
+      <ul class="topics" data-stagger data-t="k-topics">
+        <li><a class="card-link topic arrow-hover" href="#" data-t="k-topic"><div class="thumb" data-img data-t="k-topicthumb"><img src="img/topic-mind-800.webp" alt="" loading="lazy"></div><div class="topic__row" data-t="k-topicrow"><div><p class="topic__no" data-t="k-topicno">01</p><h4 class="topic__name" data-t="k-topicname">認知健康</h4></div><span class="pass" aria-hidden="true" data-t="k-topicpass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></div></a></li>
+        <li><a class="card-link topic arrow-hover" href="#"><div class="thumb" data-img><img src="img/topic-active-800.webp" alt="" loading="lazy"></div><div class="topic__row"><div><p class="topic__no">02</p><h4 class="topic__name">活動能力與運動</h4></div><span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></div></a></li>
+        <li><a class="card-link topic arrow-hover" href="#"><div class="thumb" data-img><img src="img/topic-eat-800.webp" alt="" loading="lazy"></div><div class="topic__row"><div><p class="topic__no">03</p><h4 class="topic__name">營養與活力</h4></div><span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></div></a></li>
+        <li><a class="card-link topic arrow-hover" href="#"><div class="thumb" data-img><img src="img/portrait-smile-800.webp" alt="" loading="lazy"></div><div class="topic__row"><div><p class="topic__no">04</p><h4 class="topic__name">視力、聽力與溝通</h4></div><span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></div></a></li>
+      </ul>
+      <div class="ds-cols">
+        <table class="ds-spec" data-of="k-topic" data-rows="相片比例||cs:aspect-ratio@k-topicthumb;相片圓角||cs:border-radius@k-topicthumb;編號||font@k-topicno;標題字級||bp:font-size@k-topicname;標題與底線||cs:padding@k-topicrow;底線||cs:border-bottom@k-topicrow;箭頭||rect@k-topicpass;欄數||bp:grid-template-columns@k-topics;間距||bp:gap@k-topics"><tbody></tbody></table>
+        <table class="ds-spec"><tbody>
+          <tr><th scope="row">懸停</th><td>相片放大 1.06（0.5 秒），標題變藍，箭頭穿過。</td></tr>
+          <tr><th scope="row">鍵盤焦點</th><td>整張卡外加黃色焦點框。</td></tr>
+          <tr><th scope="row">手機</th><td>相片 112px 正方形在左，標題在右。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div class="ds-item ds-item--wide">
+      <div class="ds-item__head"><h3 class="ds-item__name">問答卡</h3><code class="ds-code">.expert</code><p class="ds-item__when">專家解答：身份標籤、問題和簡短答案，底部是主題。</p></div>
+      <div class="ds-toggles" role="group" aria-label="顯示狀態"><button class="pick__btn" type="button" aria-pressed="false" data-show="hover" data-for="k-expert">顯示懸停狀態</button><button class="pick__btn" type="button" aria-pressed="false" data-show="focus" data-for="k-expert">顯示鍵盤焦點</button></div>
+      <ul class="experts" data-stagger data-t="k-experts">
+        <li><a class="expert arrow-hover" href="#" data-t="k-expert"><span class="expert__role" data-t="k-role">物理治療師</span><span class="expert__q" aria-hidden="true" data-t="k-q">Q.</span><h4 class="expert__title" data-t="k-etitle">怎樣減低在家跌倒的風險？</h4><p class="expert__a" data-t="k-ea">大部分跌倒都在家中進行日常活動時發生。恆常做平衡及肌力運動、保持光線充足和通道暢通，都有助減低風險。</p><p class="expert__foot" data-t="k-efoot">活動能力與運動<span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
+        <li><a class="expert arrow-hover" href="#"><span class="expert__role">營養師</span><span class="expert__q" aria-hidden="true">Q.</span><h4 class="expert__title">年紀大了，需要多吃蛋白質嗎？</h4><p class="expert__a">蛋白質有助保持肌肉力量。不少長者攝取不足，早餐尤其明顯。</p><p class="expert__foot">營養與活力<span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
+        <li><a class="expert arrow-hover" href="#"><span class="expert__role">心理學家</span><span class="expert__q" aria-hidden="true">Q.</span><h4 class="expert__title">經常忘記別人的名字正常嗎？</h4><p class="expert__a">年紀漸長，想起名字需時較長是常見的。但如果健忘影響日常生活，就值得檢查。</p><p class="expert__foot">認知健康<span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
+      </ul>
+      <div class="ds-cols">
+        <table class="ds-spec" data-of="k-expert" data-rows="底色||cs:background-color;內距||bp:padding-top;圓角||cs:border-radius;身份標籤||font@k-role;Q.||font@k-q;問題||font@k-etitle;答案||font@k-ea;底部分隔線||cs:border-top@k-efoot;欄數||bp:grid-template-columns@k-experts"><tbody></tbody></table>
+        <table class="ds-spec"><tbody>
+          <tr><th scope="row">懸停</th><td>上升 4px，加藍色陰影（0.5 秒）；箭頭穿過。</td></tr>
+          <tr><th scope="row">鍵盤焦點</th><td>整張卡外加黃色焦點框。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div class="ds-item ds-item--wide">
+      <div class="ds-item__head"><h3 class="ds-item__name">步驟卡</h3><code class="ds-code">.step</code><p class="ds-item__when">計劃的四個步驟。首頁上向上疊在圖片區上 64px。卡片不可點擊。</p></div>
+      <ol class="steps ds-stepsdemo" data-stagger data-t="k-steps">
+        <li class="step" data-t="k-step"><p class="step__no" data-t="k-stepno">01</p><h4 class="step__name" data-t="k-stepname">篩查</h4><p class="step__text" data-t="k-steptext">在參與計劃的社區中心，由職員進行基本評估。</p></li>
+        <li class="step"><p class="step__no">02</p><h4 class="step__name">評估</h4><p class="step__text">如懷疑有能力減退，會再進行深入評估。</p></li>
+        <li class="step"><p class="step__no">03</p><h4 class="step__name">行動</h4><p class="step__text">小組活動，以及與專職醫療人員的個別環節。</p></li>
+        <li class="step"><p class="step__no">04</p><h4 class="step__name">連繫</h4><p class="step__text">按需要轉介其他服務及社區支援。</p></li>
+      </ol>
+      <div class="ds-cols">
+        <table class="ds-spec" data-of="k-step" data-rows="內距||cs:padding;圓角||cs:border-radius;頂部線||cs:border-top;編號||font@k-stepno;名稱||font@k-stepname;說明||font@k-steptext;欄數||bp:grid-template-columns@k-steps;間距||bp:gap@k-steps"><tbody></tbody></table>
+        <table class="ds-spec"><tbody>
+          <tr><th scope="row">懸停</th><td>上升 4px，加藍色陰影。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div class="ds-item ds-item--wide">
+      <div class="ds-item__head"><h3 class="ds-item__name">列表行</h3><code class="ds-code">.news-col · .row</code><p class="ds-item__when">活動和消息：標籤、日期、標題和箭頭。兩欄的「所有…」按鈕排在同一高度。</p></div>
+      <div class="news-grid">
+        <div class="news-col">
+          <p class="news-col__title" data-t="k-coltitle">即將舉行的活動</p>
+          <ul data-stagger>
+            <li><a class="row arrow-hover" href="#" data-t="k-row"><p class="row__meta" data-t="k-rowmeta"><span class="tag">活動能力與運動</span>2026/10/17（六）上午 8:30–10:00</p><p class="row__title" data-t="k-rowtitle">星期六晨早步行小組</p><span class="pass" aria-hidden="true" data-t="k-rowpass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></li>
+            <li><a class="row arrow-hover" href="#"><p class="row__meta"><span class="tag">活動能力與運動</span>2026/10/24（六）上午 10:00–11:30</p><p class="row__title">太極入門班</p><span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></li>
+          </ul>
+          <div class="section-foot"><a class="btn" href="#"><span class="btn__txt">所有活動</span><span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></div>
+        </div>
+        <div class="news-col">
+          <p class="news-col__title">最新消息</p>
+          <ul data-stagger>
+            <li><a class="row arrow-hover" href="#"><p class="row__meta"><span class="tag tag--line">專題</span>2026/09/26</p><p class="row__title">專題：祖孫一起保持活躍</p><span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></li>
+          </ul>
+          <div class="section-foot"><a class="btn" href="#"><span class="btn__txt">所有計劃消息</span><span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></div>
+        </div>
+      </div>
+      <div class="ds-cols">
+        <table class="ds-spec" data-of="k-row" data-rows="上下內距||cs:padding;分隔線||cs:border-bottom;日期||font@k-rowmeta;標題||font@k-rowtitle;箭頭||rect@k-rowpass;欄標題||font@k-coltitle;欄標題底線||cs:border-bottom@k-coltitle"><tbody></tbody></table>
+        <table class="ds-spec"><tbody>
+          <tr><th scope="row">懸停</th><td>標題變藍，箭頭穿過。</td></tr>
+          <tr><th scope="row">標籤</th><td>活動用實心藍標籤，消息用藍框標籤。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div class="ds-item ds-item--wide">
+      <div class="ds-item__head"><h3 class="ds-item__name">故事卡</h3><code class="ds-code">.story</code><p class="ds-item__when">真人故事：圓形色塊、圓角相片、直條分類、兩行引言、標題和人名。</p></div>
+      <ul class="ds-storyrow">
+        <li><a class="story" href="#" data-stalker style="--blob:var(--sky);--strip:var(--blue)" data-t="k-story">
+          <div class="story__media" data-t="k-storymedia"><span class="story__blob" data-t="k-blob"></span><div class="story__photo" data-t="k-storyphoto"><img src="img/story-wong-800.webp" alt="黃太在家門前微笑"></div><span class="story__strip" data-t="k-strip">長者心聲</span><p class="story__quote"><span data-t="k-quote">「晨早步行讓我有動力早起，</span><span>沿路還有朋友傾偈。」</span></p></div>
+          <h4 class="story__title" data-t="k-stitle">走出新的生活節奏</h4><p class="story__meta">黃太，72 歲</p></a></li>
+        <li><a class="story" href="#" data-stalker style="--blob:var(--yellow);--strip:var(--sky);--strip-ink:var(--ink)">
+          <div class="story__media"><span class="story__blob"></span><div class="story__photo"><img src="img/story-lee-800.webp" alt="李先生戴着眼鏡開懷大笑"></div><span class="story__strip">生活故事</span><p class="story__quote"><span>「以前覺得太極太慢，</span><span>現在它是我一星期最平靜的時光。」</span></p></div>
+          <h4 class="story__title">在太極中找到平靜</h4><p class="story__meta">李先生，78 歲</p></a></li>
+      </ul>
+      <div class="ds-cols">
+        <table class="ds-spec" data-of="k-story" data-rows="卡片闊度||bp:width;相片區高度||bp:height@k-storymedia;相片圓角||cs:border-radius@k-storyphoto;色塊||rect@k-blob;直條||rect@k-strip;引言||font@k-quote;標題||font@k-stitle"><tbody></tbody></table>
+        <table class="ds-spec"><tbody>
+          <tr><th scope="row">顏色組合</th><td>色塊和直條用 --sky、--yellow 或 --blue；黃色或天藍直條配黑色字。</td></tr>
+          <tr><th scope="row">懸停</th><td>相片放大 1.03，色塊放大並移動（0.9 秒），出現「查看」游標圈。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div class="ds-item ds-item--wide">
+      <div class="ds-item__head"><h3 class="ds-item__name">資源格</h3><code class="ds-code">.tile</code><p class="ds-item__when">按格式瀏覽資源：圖示、名稱和箭頭。</p></div>
+      <div class="ds-toggles" role="group" aria-label="顯示狀態"><button class="pick__btn" type="button" aria-pressed="false" data-show="hover" data-for="k-tile">顯示懸停狀態</button><button class="pick__btn" type="button" aria-pressed="false" data-show="focus" data-for="k-tile">顯示鍵盤焦點</button></div>
+      <ul class="tiles ds-tilesdemo" data-stagger data-t="k-tiles">
+        <li><a class="tile arrow-hover" href="#" data-t="k-tile"><svg class="icon" aria-hidden="true" data-t="k-tileicon"><use href="icons.svg#article"/></svg><span class="tile__row" data-t="k-tilerow">文章<span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></a></li>
+        <li><a class="tile arrow-hover" href="#"><svg class="icon" aria-hidden="true"><use href="icons.svg#play-circle"/></svg><span class="tile__row">影片<span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></a></li>
+        <li><a class="tile arrow-hover" href="#"><svg class="icon" aria-hidden="true"><use href="icons.svg#chat-circle-dots"/></svg><span class="tile__row">專家問答<span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></a></li>
+        <li><a class="tile arrow-hover" href="#"><svg class="icon" aria-hidden="true"><use href="icons.svg#image-square"/></svg><span class="tile__row">資訊圖表<span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></a></li>
+        <li><a class="tile arrow-hover" href="#"><svg class="icon" aria-hidden="true"><use href="icons.svg#download-simple"/></svg><span class="tile__row">下載資料<span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></a></li>
+        <li><a class="tile arrow-hover" href="#"><svg class="icon" aria-hidden="true"><use href="icons.svg#clipboard-text"/></svg><span class="tile__row">實用工具<span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></a></li>
+      </ul>
+      <div class="ds-cols">
+        <table class="ds-spec" data-of="k-tile" data-rows="底色||cs:background-color;內距||cs:padding;圓角||cs:border-radius;圖示||rect@k-tileicon;名稱||font@k-tilerow;欄數||bp:grid-template-columns@k-tiles;間距||bp:gap@k-tiles"><tbody></tbody></table>
+        <table class="ds-spec"><tbody>
+          <tr><th scope="row">懸停</th><td>變成藍底白字，上升 4px；圖示放大並轉動 6 度。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div class="ds-item ds-item--wide">
+      <div class="ds-item__head"><h3 class="ds-item__name">合作卡</h3><code class="ds-code">.partner-cta</code><p class="ds-item__when">給社區中心的邀請：左邊相片，右邊小標、標題、說明和實心按鈕。</p></div>
+      <a class="partner-cta card-link" href="#" data-t="k-pcta">
+        <div class="thumb" data-img data-t="k-pctathumb"><img src="img/topic-community-800.webp" alt="社區中心職員與長者一起活動" loading="lazy"></div>
+        <div class="partner-cta__body" data-t="k-pctabody"><p class="partner-cta__label" data-t="k-pctalabel">社區夥伴</p><p class="partner-cta__title">給社區中心及夥伴</p><p>為推行 MHAP 的中心及專業人員提供資訊、培訓及資源。</p><span class="btn btn--filled"><span class="btn__txt">與我們合作</span><span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+      </a>
+      <div class="ds-cols">
+        <table class="ds-spec" data-of="k-pcta" data-rows="欄數||bp:grid-template-columns;圓角||cs:border-radius;相片最少高度||bp:min-height@k-pctathumb;文字內距||bp:padding-top@k-pctabody;小標||font@k-pctalabel"><tbody></tbody></table>
+        <table class="ds-spec"><tbody>
+          <tr><th scope="row">懸停</th><td>相片放大 1.06；按鈕文字翻轉。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div class="ds-item ds-item--wide">
+      <div class="ds-item__head"><h3 class="ds-item__name">標誌卡</h3><code class="ds-code">.logo-card</code><p class="ds-item__when">資助機構、主辦機構和合作夥伴。未有標誌時用虛線空位，寫明是甚麼。</p></div>
+      <div class="logos" data-t="k-logos">
+        <div class="logo-card"><p class="logo-card__label" data-t="k-loglabel">資助機構</p><div class="logo-card__box" data-t="k-logobox"><img src="img/hkjc-logo-hd.svg" alt="香港賽馬會慈善信託基金"></div></div>
+        <div class="logo-card"><p class="logo-card__label">主辦機構</p><div class="logo-card__box"><img src="img/jcsphpc-logo.png" alt="香港中文大學賽馬會公共衞生及基層醫療學院"></div></div>
+        <div class="logo-card"><p class="logo-card__label">合作社區中心及服務夥伴</p><div class="logo-card__box logo-card__box--empty" data-t="k-logoempty"><span>社區中心</span>·<span>服務夥伴</span></div></div>
+      </div>
+      <div class="ds-cols">
+        <table class="ds-spec" data-of="k-logobox" data-rows="標籤||font@k-loglabel;框高||bp:height;內距||cs:padding;圓角||cs:border-radius;底色||cs:background-color;空位邊框||cs:border@k-logoempty"><tbody></tbody></table>
+        <table class="ds-spec"><tbody>
+          <tr><th scope="row">懸停</th><td>1.5px 藍色外框。</td></tr>
+          <tr><th scope="row">標誌</th><td>最高 84px，不改動原有標誌。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 Motion -->
+<section class="ds-sec ds-sec--white" id="motion" aria-labelledby="motion-title">
+  <div class="wrap">
+    <div class="sh">
+      <p class="sh__eyebrow">07</p>
+      <h2 class="sh__title" id="motion-title"><span class="mask"><span>動效</span></span></h2>
+      <p class="sh__desc">動效安靜、短促：懸停 0.5 秒，出場 0.9 秒。開啟「減少動態效果」後全部停止。</p>
+    </div>
+    <p class="ds-status"><svg class="icon" aria-hidden="true"><use href="icons.svg#info"/></svg><span>你的裝置「減少動態效果」：</span><b data-reduce>—</b></p>
+
+    <div class="ds-group">
+      <h3 class="ds-group__h">時間和緩動</h3>
+      <p class="ds-group__lead">在 :root 定義；新的動畫只用這些數值。</p>
+      <table class="ds-table" id="ds-motion-tokens"><thead><tr><th scope="col">變數</th><th scope="col">數值</th><th scope="col">指向</th><th scope="col">用途</th></tr></thead><tbody></tbody></table>
+      <ul class="ds-curves" id="ds-curves"></ul>
+    </div>
+
+    <div class="ds-group">
+      <h3 class="ds-group__h">示範</h3>
+      <p class="ds-group__lead">按「重播」再看一次。時間由樣式表讀取。</p>
+      <div class="ds-mgrid">
+        <div class="ds-mcard">
+          <h4 class="ds-mcard__h">開場幕布</h4>
+          <p class="ds-mcard__p">首頁第一次載入時，藍色幕布被一道筆觸抹開。每次瀏覽只播一次。</p>
+          <div class="ds-stage ds-stage--intro" data-t="m-intro" aria-hidden="true">
+            <p class="ds-stage__under">健康生活，由今天開始。</p>
+            <svg viewBox="0 0 1440 810" preserveAspectRatio="xMidYMid slice"><mask id="ds-wipe-mask" maskUnits="userSpaceOnUse" x="-1440" y="-810" width="4320" height="2430"><rect x="-1440" y="-810" width="4320" height="2430" fill="#fff"/><path class="ds-wipe" pathLength="1" d="M-300 560C0 260 420-120 760-80C980-40 420 620 460 760C500 900 860 820 1060 600C1240 400 1400 120 1700-60" fill="none" stroke="#000" stroke-width="188" stroke-linecap="round" stroke-linejoin="round"/></mask><rect x="-1440" y="-810" width="4320" height="2430" fill="var(--blue)" mask="url(#ds-wipe-mask)"/></svg>
+            <div class="intro__logo"><b>MHAP</b><span>多元健康樂齡計劃</span></div>
+          </div>
+          <dl class="ds-chips"><div><dt>時間</dt><dd>0.99 秒開始 · 0.67 秒抹開 · 1.92 秒移走</dd></div><div><dt>緩動</dt><dd>linear</dd></div></dl>
+          <button class="btn" type="button" data-replay="intro" data-target="m-intro"><span class="btn__txt">重播</span></button>
+        </div>
+        <div class="ds-mcard" data-demo>
+          <h4 class="ds-mcard__h">區塊標題出場</h4>
+          <p class="ds-mcard__p">底線由左畫出，標題由下滑上，說明淡入。</p>
+          <div class="ds-stage"><div class="sh ds-mini-sh" data-t="m-sh"><p class="sh__eyebrow">健康樂齡</p><p class="sh__title"><span class="mask"><span data-t="m-shtitle">從日常出發。</span></span></p><p class="sh__desc">八個健康主題。</p></div></div>
+          <dl class="ds-chips" data-of="m-shtitle" data-rows="標題||raw:transition;底線||rv:transition-duration@.js .sh.is-in::after"></dl>
+          <button class="btn" type="button" data-replay="reveal" data-target="m-sh"><span class="btn__txt">重播</span></button>
+        </div>
+        <div class="ds-mcard" data-demo>
+          <h4 class="ds-mcard__h">內容逐一出現</h4>
+          <p class="ds-mcard__p">卡片和相片淡入並上升，每個相隔 0.1 秒。</p>
+          <div class="ds-stage"><ul class="ds-boxes" data-stagger data-t="m-stagger"><li data-t="m-stagger1"></li><li></li><li></li><li></li></ul></div>
+          <dl class="ds-chips" data-of="m-stagger1" data-rows="過渡||raw:transition;延遲||raw:transition-delay"></dl>
+          <button class="btn" type="button" data-replay="reveal" data-target="m-stagger"><span class="btn__txt">重播</span></button>
+        </div>
+        <div class="ds-mcard" data-demo>
+          <h4 class="ds-mcard__h">相片放大至原大小</h4>
+          <p class="ds-mcard__p">相片進入畫面時由 1.12 倍慢慢縮回原大小。</p>
+          <div class="ds-stage"><div class="thumb ds-mini-thumb" data-img data-t="m-img"><img src="img/topic-active-800.webp" alt="" data-t="m-imgi"></div></div>
+          <dl class="ds-chips" data-of="m-imgi" data-rows="過渡||raw:transition"></dl>
+          <button class="btn" type="button" data-replay="reveal" data-target="m-img"><span class="btn__txt">重播</span></button>
+        </div>
+        <div class="ds-mcard">
+          <h4 class="ds-mcard__h">按鈕文字翻轉、箭頭穿過</h4>
+          <p class="ds-mcard__p">滑鼠移到按鈕上時：文字向上翻轉，箭頭由右滑出再由左滑入。</p>
+          <div class="ds-stage"><span class="btn btn--filled" data-t="m-btn"><span class="btn__txt">按鈕文字</span><span class="btn__arrow" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></div>
+          <dl class="ds-chips" data-rows="文字||rv:animation@.btn:hover .btn__txt;箭頭||rv:animation@.btn:hover .btn__arrow .icon:first-child;顏色||raw:transition@m-btn"></dl>
+          <button class="btn" type="button" data-replay="play" data-target="m-btn"><span class="btn__txt">重播</span></button>
+        </div>
+        <div class="ds-mcard">
+          <h4 class="ds-mcard__h">卡片懸停</h4>
+          <p class="ds-mcard__p">相片放大 1.06，標題變藍，箭頭穿過。</p>
+          <div class="ds-stage"><a class="card-link topic arrow-hover ds-mini-topic" data-t="m-card"><div class="thumb"><img src="img/topic-eat-800.webp" alt="" data-t="m-cardimg"></div><div class="topic__row"><div><p class="topic__no">03</p><p class="topic__name">營養與活力</p></div><span class="pass" aria-hidden="true"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></div></a></div>
+          <dl class="ds-chips" data-rows="相片||raw:transition@m-cardimg;放大||rv:transform@.card-link:hover .thumb img"></dl>
+          <button class="btn" type="button" data-replay="hover" data-target="m-card"><span class="btn__txt">重播</span></button>
+        </div>
+        <div class="ds-mcard">
+          <h4 class="ds-mcard__h">頁首收起和出現</h4>
+          <p class="ds-mcard__p">向下捲動時頁首向上收起，向上捲動時回來。</p>
+          <div class="ds-stage ds-stage--hd"><div class="ds-minihd" data-t="m-hd"><b>MHAP</b><span class="ds-minihd__dots" aria-hidden="true"></span></div></div>
+          <dl class="ds-chips" data-rows="過渡||rv:transition@.hd"></dl>
+          <button class="btn" type="button" data-replay="header" data-target="m-hd"><span class="btn__txt">重播</span></button>
+        </div>
+        <div class="ds-mcard">
+          <h4 class="ds-mcard__h">下拉清單淡入</h4>
+          <p class="ds-mcard__p">清單打開時淡入並由上方下移 6px。</p>
+          <div class="ds-stage"><ul class="pick__list ds-static" data-t="m-list"><li><a aria-current="true"><span>標準字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li><li><a><span>較大字體</span></a></li></ul></div>
+          <dl class="ds-chips" data-rows="動畫||rv:animation@.pick__list"></dl>
+          <button class="btn" type="button" data-replay="anim" data-target="m-list"><span class="btn__txt">重播</span></button>
+        </div>
+        <div class="ds-mcard">
+          <h4 class="ds-mcard__h">點擊波紋</h4>
+          <p class="ds-mcard__p">按下按鈕或卡片時，由按下的位置擴散一個淡色圓形。</p>
+          <div class="ds-stage"><span class="btn" data-t="m-ripple"><span class="btn__txt">按鈕文字</span></span></div>
+          <dl class="ds-chips" data-rows="動畫||rv:animation@.ripple"></dl>
+          <button class="btn" type="button" data-replay="ripple" data-target="m-ripple"><span class="btn__txt">重播</span></button>
+        </div>
+        <div class="ds-mcard">
+          <h4 class="ds-mcard__h">數字遞增</h4>
+          <p class="ds-mcard__p">數字第一次進入畫面時由 0 數到目標。</p>
+          <div class="ds-stage"><p class="num__value"><span data-t="m-count" data-to="128">128</span><small>間</small></p></div>
+          <dl class="ds-chips"><div><dt>時間</dt><dd>0.8 秒 · 三次方 ease-out</dd></div></dl>
+          <button class="btn" type="button" data-replay="count" data-target="m-count"><span class="btn__txt">重播</span></button>
+        </div>
+        <div class="ds-mcard">
+          <h4 class="ds-mcard__h">返回頁頂出現</h4>
+          <p class="ds-mcard__p">捲動超過 0.8 個畫面後淡入並上移 12px。</p>
+          <div class="ds-stage ds-stage--totop"><span class="to-top ds-on" data-t="m-totop" aria-hidden="true"><svg class="icon"><use href="icons.svg#caret-right"/></svg><span class="to-top__txt">返回頁頂</span></span></div>
+          <dl class="ds-chips"><div><dt>時間</dt><dd>0.5 秒 · --easeTheme</dd></div></dl>
+          <button class="btn" type="button" data-replay="totop" data-target="m-totop"><span class="btn__txt">重播</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ds-group">
+      <h3 class="ds-group__h">其他動效</h3>
+      <p class="ds-group__lead">網站上其餘的動效和它們的時間。CSS 的數值由樣式表讀取，JS 的數值來自 main.js。</p>
+      <table class="ds-table" id="ds-micro"><thead><tr><th scope="col">動效</th><th scope="col">位置</th><th scope="col">時間和緩動</th><th scope="col">來源</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Icons -->
+<section class="ds-sec ds-sec--white" id="icons" aria-labelledby="icons-title">
+  <div class="wrap">
+    <div class="sh">
+      <p class="sh__eyebrow">08</p>
+      <h2 class="sh__title" id="icons-title"><span class="mask"><span>圖示</span></span></h2>
+      <p class="sh__desc">Phosphor Icons（Regular），以 SVG symbol 放在 icons.svg。圖示跟文字同色；裝飾用的加 aria-hidden。</p>
+    </div>
+    <div class="ds-cols ds-cols--top">
+      <table class="ds-spec"><tbody>
+        <tr><th scope="row">用法</th><td>&lt;svg class="icon"&gt;&lt;use href="icons.svg#名稱"/&gt;&lt;/svg&gt;</td></tr>
+        <tr><th scope="row">20px</th><td>按鈕箭頭、下拉按鈕</td></tr>
+        <tr><th scope="row">22px</th><td>卡片箭頭、圓形圖示按鈕</td></tr>
+        <tr><th scope="row">24px</th><td>搜尋欄</td></tr>
+        <tr><th scope="row">32px</th><td>資源格</td></tr>
+        <tr><th scope="row">72px</th><td>數字圖示（手機 56px）</td></tr>
+      </tbody></table>
+      <ul class="ds-dd">
+        <li class="ds-dd__do"><span class="ds-dd__k">要</span>只有圖示的按鈕，一定要加 aria-label。</li>
+        <li class="ds-dd__dont"><span class="ds-dd__k">不要</span>不要混用其他圖示庫或不同線條粗細。</li>
+      </ul>
+    </div>
+    <p class="ds-group__lead ds-icons-count">icons.svg 內共有 <b data-icon-count>44</b> 個圖示：</p>
+    <ul class="ds-icons" id="ds-icons"></ul>
+  </div>
+</section>
+
+<!-- 09 Access -->
+<section class="ds-sec ds-sec--white ds-sec--last" id="access" aria-labelledby="access-title">
+  <div class="wrap">
+    <div class="sh">
+      <p class="sh__eyebrow">09</p>
+      <h2 class="sh__title" id="access-title"><span class="mask"><span>無障礙</span></span></h2>
+      <p class="sh__desc">以 WCAG 2.2 AA 為準，並照顧長者：字大、對比強、按鈕大、不靠懸停、動效可關。</p>
+    </div>
+    <div class="ds-group">
+      <h3 class="ds-group__h">本頁即時檢查</h3>
+      <table class="ds-spec ds-spec--check"><tbody>
+        <tr data-a11y-row><th scope="row">最小的文字</th><td><span data-a11y="text">—</span>（目標：至少 15px）</td></tr>
+        <tr data-a11y-row><th scope="row">最小的可點擊目標</th><td><span data-a11y="target">—</span>（目標：至少 44 × 44px）</td></tr>
+        <tr data-a11y-row><th scope="row">顏色對比</th><td><span data-a11y="contrast">—</span></td></tr>
+        <tr><th scope="row">頁面語言</th><td><span data-a11y="lang">—</span></td></tr>
+        <tr><th scope="row">字體大小</th><td><span data-a11y="size">—</span></td></tr>
+        <tr><th scope="row">減少動態效果</th><td><span data-a11y="motion">—</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="ds-group">
+      <h3 class="ds-group__h">規則</h3>
+      <table class="ds-spec"><tbody>
+        <tr><th scope="row">文字</th><td>正文 18px，行距 1.75；最小 15px；不用 300 或更細的字重。</td></tr>
+        <tr><th scope="row">字體大小</th><td>標準、較大（112.5%）、最大（125%）三種，記住讀者的選擇。</td></tr>
+        <tr><th scope="row">目標尺寸</th><td>按鈕 56px，圖示按鈕和下拉按鈕 48px，清單選項 48px，返回頁頂 52px。</td></tr>
+        <tr><th scope="row">焦點</th><td>所有可操作的東西都有 4px 黃色外框，相距 3px；清單選項用 3px 藍色內框。</td></tr>
+        <tr><th scope="row">鍵盤</th><td>Tab 和 Shift + Tab 移動，Enter 或空白鍵使用，Esc 關上清單和選單；每頁第一個連結是「跳至主要內容」。</td></tr>
+        <tr><th scope="row">不靠懸停</th><td>大型選單也會在鍵盤焦點時打開；所有懸停效果只是裝飾，內容不會因此隱藏。</td></tr>
+        <tr><th scope="row">讀屏軟件</th><td>裝飾圖片 alt=""；標語、跑馬燈和圖示加 aria-hidden；圖示按鈕有 aria-label；狀態用 aria-expanded、aria-pressed、aria-current。</td></tr>
+        <tr><th scope="row">語言</th><td>每個語言版本設定 html lang；語言名稱用自己的語言寫，並加 lang。</td></tr>
+        <tr><th scope="row">動效</th><td>開啟「減少動態效果」時，所有動畫和過渡縮短至 0.01 毫秒；開場幕布、相片帶、游標圈和自動輪播都不播放。</td></tr>
+      </tbody></table>
+    </div>
+    <div class="ds-group">
+      <h3 class="ds-group__h">待改善</h3>
+      <ul class="ds-dd">
+        <li class="ds-dd__dont"><span class="ds-dd__k">注意</span>黃色焦點框在白色和紙色底上對比不足 3:1（見「顏色」的對比表）；建議加一圈深色內框。</li>
+        <li class="ds-dd__dont"><span class="ds-dd__k">注意</span>首頁相片帶和頁腳跑馬燈會一直移動，現時只能用「減少動態效果」停止；建議加暫停按鈕。</li>
+        <li class="ds-dd__dont"><span class="ds-dd__k">注意</span>英文版頁首標誌旁的計劃名稱是 14px（.hd__logo-text span），低於 15px 的下限。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+  </div><!-- /ds-body -->
+</div><!-- /ds-shell -->
+
+<!-- Probes: hidden elements with the site's real classes, so ds.js can read values for things not shown above -->
+<div class="ds-probes" hidden aria-hidden="true">
+  <div class="section" data-t="pr-section"></div>
+  <div class="sh" data-t="pr-sh"></div>
+  <div class="section-foot" data-t="pr-foot"></div>
+  <div class="hd__bar" data-t="pr-hdbar"><nav class="hd__nav" data-t="pr-nav"><ul data-t="pr-navul"><li><a data-t="pr-nava">x</a></li></ul></nav></div>
+  <div class="numbers__grid" data-t="pr-numgrid"></div>
+  <ul class="topics" data-t="pr-topics"></ul>
+  <ul class="experts" data-t="pr-experts"><li><a class="expert" data-t="pr-expert">x</a></li></ul>
+  <ol class="steps" data-t="pr-steps"></ol>
+  <div class="news-grid" data-t="pr-newsgrid"></div>
+  <ul class="tiles" data-t="pr-tiles"></ul>
+  <div class="logos" data-t="pr-logos"></div>
+  <div class="partner-cta" data-t="pr-pcta"></div>
+  <div class="ft__map" data-t="pr-ftmap"></div>
+  <div class="hero__cta" data-t="pr-herocta"></div>
+  <p class="row__meta" data-t="pr-rowmeta"></p>
+  <div class="wrap ft__bar" data-t="pr-ftbar"></div>
+  <span class="tag" data-t="pr-tag"></span>
+  <div class="thumb" data-t="pr-thumb"></div>
+  <ul class="pick__list" data-t="pr-picklist"><li><a data-t="pr-pickitem">x</a></li></ul>
+  <span class="btn" data-t="pr-btn"></span>
+  <div class="story__photo" data-t="pr-storyphoto"></div>
+  <span class="btn btn--filled"><span class="btn__arrow" data-t="b-filled-arrow"></span></span>
+  <span class="icon-btn"><svg class="icon" data-t="b-icon-svg"></svg></span>
+  <a class="to-top" data-t="b-totop"><span class="to-top__txt">x</span></a>
+</div>
 </main>
-<script src="i18n.js"></script>
+
+<a class="to-top" href="#top-of-page"><svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg><span class="to-top__txt">返回頁頂</span></a>
+<div class="stalker" aria-hidden="true"><div class="stalker__circle">查看</div></div>
+<script src="ds-i18n.js?v=6efd80ea"></script>
+<script src="i18n.js?v=fd3769d1"></script>
+<script src="pick.js?v=a09a5d6f"></script>
+<script src="ds.js?v=6f5be35a"></script>
+<script src="ds-nav.js?v=7c93c89e"></script>
 </body>
 </html>

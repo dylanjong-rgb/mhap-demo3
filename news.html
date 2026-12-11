@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="inner.css">
+<link rel="stylesheet" href="style.css?v=80c26cc2">
+<link rel="stylesheet" href="inner.css?v=6691820b">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page">
@@ -37,16 +37,30 @@
       </ul>
     </nav>
     <div class="hd__tools">
-      <div class="size" role="group" aria-label="字體大小">
-        <span class="size__label" aria-hidden="true">字體</span>
-        <button type="button" data-size="m" aria-pressed="true" aria-label="標準字體">A</button>
-        <button type="button" data-size="l" aria-pressed="false" aria-label="較大字體">A</button>
-        <button type="button" data-size="xl" aria-pressed="false" aria-label="最大字體">A</button>
+      <!-- Text size and language: each a button that opens a short list (pick.js) -->
+      <div class="pick pick--size">
+        <button class="pick__btn" type="button" aria-expanded="false" aria-controls="pick-size">
+          <span class="pick__aa" aria-hidden="true">A<span>A</span></span>
+          <span class="pick__label">字體</span>
+          <svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg>
+        </button>
+        <ul class="pick__list" id="pick-size" hidden>
+          <li><button type="button" data-size="m" aria-pressed="true"><span class="pick__a" aria-hidden="true">A</span><span>標準字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+          <li><button type="button" data-size="l" aria-pressed="false"><span class="pick__a pick__a--l" aria-hidden="true">A</span><span>較大字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+          <li><button type="button" data-size="xl" aria-pressed="false"><span class="pick__a pick__a--xl" aria-hidden="true">A</span><span>最大字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+        </ul>
       </div>
-      <div class="lang" aria-label="語言">
-        <a href="./" data-set-lang="hant" lang="zh-Hant">繁</a>
-        <a href="?lang=hans" data-set-lang="hans" lang="zh-Hans">简</a>
-        <a href="?lang=en" data-set-lang="en" lang="en">EN</a>
+      <div class="pick pick--lang">
+        <button class="pick__btn" type="button" aria-expanded="false" aria-controls="pick-lang">
+          <svg class="icon pick__globe" aria-hidden="true"><use href="icons.svg#globe-simple"/></svg>
+          <span class="pick__value" lang="zh-Hant">繁</span>
+          <svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg>
+        </button>
+        <ul class="pick__list" id="pick-lang" hidden>
+          <li><a href="./" data-set-lang="hant" lang="zh-Hant"><span>繁體中文</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+          <li><a href="?lang=hans" data-set-lang="hans" lang="zh-Hans"><span>简体中文</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+          <li><a href="?lang=en" data-set-lang="en" lang="en"><span>English</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+        </ul>
       </div>
       <a class="icon-btn" href="resources.html" aria-label="搜尋"><svg class="icon"><use href="icons.svg#magnifying-glass"/></svg></a>
       <button class="icon-btn hd__menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="開啟選單"><svg class="icon"><use href="icons.svg#list"/></svg></button>
@@ -152,8 +166,8 @@
 
 <main id="main">
 <section class="ph ph--news" id="top" aria-labelledby="page-title">
-  <svg class="rib rib--right rib--edge" style="top:0" width="200" height="220" viewBox="1280 0 200 220" aria-hidden="true" focusable="false"><path pathLength="1" d="M1480 24C1380 14 1316 70 1350 134C1380 190 1440 180 1480 160" stroke="#F2A9CB" stroke-width="44"/></svg>
-  <div class="confetti" aria-hidden="true"><i style="--x:43%;--y:14%;--c:var(--yellow);--r:0deg"></i><i style="--x:95%;--y:46%;--c:var(--blue);--s:10px"></i><i style="--x:42%;--y:85%;--c:var(--pink);--s:12px;--d:1s"></i><i style="--x:76%;--y:92%;--c:var(--yellow);--s:10px;--d:2s"></i></div>
+  <svg class="rib rib--right rib--edge" style="top:0" width="200" height="220" viewBox="1280 0 200 220" aria-hidden="true" focusable="false"><path pathLength="1" d="M1480 24C1380 14 1316 70 1350 134C1380 190 1440 180 1480 160" stroke="#7DE8FA" stroke-width="44"/></svg>
+  <div class="confetti" aria-hidden="true"><i style="--x:43%;--y:14%;--c:var(--yellow);--r:0deg"></i><i style="--x:95%;--y:46%;--c:var(--blue);--s:10px"></i><i style="--x:42%;--y:85%;--c:var(--sky);--s:12px;--d:1s"></i><i style="--x:76%;--y:92%;--c:var(--yellow);--s:10px;--d:2s"></i></div>
   <div class="wrap ph__grid">
     <div>
       <nav class="crumb" aria-label="導覽路徑"><ol><li><a href="index.html">首頁</a></li><li><a href="how-it-works.html">參與計劃</a></li><li aria-current="page">計劃消息</li></ol></nav>
@@ -164,10 +178,10 @@
       <div class="ph__cta"><a class="btn btn--filled" href="#list"><span class="btn__txt">最新消息</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a><a class="btn" href="how-it-works.html"><span class="btn__txt">計劃如何運作</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></div>
     </div>
     <div class="lead">
-      <a class="lead__story" href="#"><span class="lead__pic"><img src="img/news-friends-800.webp" alt="兩位長者開懷大笑"></span>
+      <a class="lead__story" href="article.html"><span class="lead__pic"><img src="img/news-friends-800.webp" alt="兩位長者開懷大笑"></span>
         <span class="lead__panel"><span class="lead__meta"><span class="lead__pill">頭條</span><time datetime="2026-10-15">2026年10月15日</time> · 計劃消息</span>
         <span class="lead__title">社區中心開始篩查日</span><span class="lead__sum">首批參與計劃的社區中心已開始舉辦篩查日，長者可預約做基本篩查。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a>
-      <div class="lead__more"><p class="lead__h" id="more-news">更多消息</p><ul aria-labelledby="more-news"><li><a href="#"><time datetime="2026-10-08">2026年10月8日</time><span>園藝小組第一期完成</span></a></li><li><a href="#"><time datetime="2026-09-30">2026年9月30日</time><span>電台專訪計劃團隊</span></a></li></ul></div>
+      <div class="lead__more"><p class="lead__h" id="more-news">更多消息</p><ul aria-labelledby="more-news"><li><a href="article.html"><time datetime="2026-10-08">2026年10月8日</time><span>園藝小組第一期完成</span></a></li><li><a href="article.html"><time datetime="2026-09-30">2026年9月30日</time><span>電台專訪計劃團隊</span></a></li></ul></div>
     </div>
   </div>
 </section>
@@ -181,12 +195,12 @@
       <p class="list-count" aria-live="polite" data-count-label="共 N 則消息">共 6 則消息</p>
     </div>
     <ul class="lgrid">
-      <li data-tags="update y2026"><a class="ncard" href="#"><span class="lcard__pic"><img src="img/news-friends-800.webp" alt="兩位長者開懷大笑" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">計劃消息</span><time datetime="2026-10-15">2026年10月15日</time></span><span class="lcard__title">社區中心開始篩查日</span><span class="lcard__meta">長者可到中心做基本篩查。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
-      <li data-tags="recap y2026"><a class="ncard" href="#"><span class="lcard__pic"><img src="img/res-garden-800.webp" alt="長者在花園裏微笑" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">活動回顧</span><time datetime="2026-10-08">2026年10月8日</time></span><span class="lcard__title">園藝小組第一期完成</span><span class="lcard__meta">參加者分享種香草的心得。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
-      <li data-tags="media y2026"><a class="ncard" href="#"><span class="lcard__pic"><img src="img/story-grandpa-800.webp" alt="長者抱着孫兒微笑" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">媒體報道</span><time datetime="2026-09-30">2026年9月30日</time></span><span class="lcard__title">電台專訪計劃團隊</span><span class="lcard__meta">談長者的日常健康小習慣。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
-      <li data-tags="recap y2026"><a class="ncard" href="#"><span class="lcard__pic"><img src="img/news-market-800.webp" alt="兩位長者在廚房準備食材" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">活動回顧</span><time datetime="2026-09-22">2026年9月22日</time></span><span class="lcard__title">健康煮食示範回顧</span><span class="lcard__meta">營養師示範三款簡單小菜。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
-      <li data-tags="update y2026"><a class="ncard" href="#"><span class="lcard__pic"><img src="img/topic-active-800.webp" alt="一群長者在戶外做運動" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">計劃消息</span><time datetime="2026-09-12">2026年9月12日</time></span><span class="lcard__title">中心職員培訓完成</span><span class="lcard__meta">首批職員完成篩查日工作坊。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
-      <li data-tags="update y2026"><a class="ncard" href="#"><span class="lcard__pic"><img src="img/story-wong-800.webp" alt="長者在家門前微笑" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">計劃消息</span><time datetime="2026-09-01">2026年9月1日</time></span><span class="lcard__title">計劃正式開展</span><span class="lcard__meta">計劃為期五年，在社區推行。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
+      <li data-tags="update y2026"><a class="ncard" href="article.html"><span class="lcard__pic"><img src="img/news-friends-800.webp" alt="兩位長者開懷大笑" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">計劃消息</span><time datetime="2026-10-15">2026年10月15日</time></span><span class="lcard__title">社區中心開始篩查日</span><span class="lcard__meta">長者可到中心做基本篩查。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
+      <li data-tags="recap y2026"><a class="ncard" href="article.html"><span class="lcard__pic"><img src="img/res-garden-800.webp" alt="長者在花園裏微笑" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">活動回顧</span><time datetime="2026-10-08">2026年10月8日</time></span><span class="lcard__title">園藝小組第一期完成</span><span class="lcard__meta">參加者分享種香草的心得。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
+      <li data-tags="media y2026"><a class="ncard" href="article.html"><span class="lcard__pic"><img src="img/story-grandpa-800.webp" alt="長者抱着孫兒微笑" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">媒體報道</span><time datetime="2026-09-30">2026年9月30日</time></span><span class="lcard__title">電台專訪計劃團隊</span><span class="lcard__meta">談長者的日常健康小習慣。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
+      <li data-tags="recap y2026"><a class="ncard" href="article.html"><span class="lcard__pic"><img src="img/news-market-800.webp" alt="兩位長者在廚房準備食材" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">活動回顧</span><time datetime="2026-09-22">2026年9月22日</time></span><span class="lcard__title">健康煮食示範回顧</span><span class="lcard__meta">營養師示範三款簡單小菜。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
+      <li data-tags="update y2026"><a class="ncard" href="article.html"><span class="lcard__pic"><img src="img/topic-active-800.webp" alt="一群長者在戶外做運動" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">計劃消息</span><time datetime="2026-09-12">2026年9月12日</time></span><span class="lcard__title">中心職員培訓完成</span><span class="lcard__meta">首批職員完成篩查日工作坊。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
+      <li data-tags="update y2026"><a class="ncard" href="article.html"><span class="lcard__pic"><img src="img/story-wong-800.webp" alt="長者在家門前微笑" loading="lazy"></span><span class="ncard__body"><span class="ncard__meta"><span class="ncard__tag">計劃消息</span><time datetime="2026-09-01">2026年9月1日</time></span><span class="lcard__title">計劃正式開展</span><span class="lcard__meta">計劃為期五年，在社區推行。</span><span class="ncard__more">閱讀全文<span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></span></span></a></li>
     </ul>
     <p class="empty" data-empty hidden>這個類別暫時未有消息。</p>
     <nav class="pager" aria-label="頁碼"><a href="#list" aria-current="page">1</a><a href="#list">2</a><a href="#list">3</a><a href="#list" aria-label="下一頁">›</a></nav>
@@ -200,7 +214,7 @@
       <p class="ft__h">健康生活，<br>由今天開始。</p>
       <div class="ft__cta">
         <a class="btn btn--white" href="how-it-works.html"><span class="btn__txt">了解計劃如何運作</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
-        <a class="btn btn--white" href="#"><span class="btn__txt">開啟社區資源地圖</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
+        <a class="btn btn--white" href="map.html"><span class="btn__txt">開啟社區資源地圖</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
       </div>
     </div>
     <nav class="ft__map" aria-label="網站地圖">
@@ -215,13 +229,16 @@
     <span class="ft__logo"><img src="img/hkjc-logo-hd.svg" alt="香港賽馬會慈善信託基金"></span>
     <span class="ft__logo"><img src="img/jcsphpc-logo.png" alt="香港中文大學賽馬會公共衞生及基層醫療學院"></span>
     <p class="ft__copy">© 2026 香港中文大學賽馬會公共衞生及基層醫療學院</p>
-    <a class="ft__top-btn" href="#top"><span class="circle"><svg class="icon"><use href="icons.svg#caret-right"/></svg></span>返回頁頂</a>
   </div>
 </footer>
 
+<!-- Back to top: floating, shown once the reader is past the first screen (main.js) -->
+<a class="to-top" href="#top"><svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg><span class="to-top__txt">返回頁頂</span></a>
+
 <div class="stalker" aria-hidden="true"><div class="stalker__circle">查看</div></div>
-<script src="i18n.js"></script>
-<script src="main.js"></script>
-<script src="inner.js"></script>
+<script src="i18n.js?v=fd3769d1"></script>
+<script src="pick.js?v=a09a5d6f"></script>
+<script src="main.js?v=537f0202"></script>
+<script src="inner.js?v=51d4d805"></script>
 </body>
 </html>

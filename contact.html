@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="inner.css">
+<link rel="stylesheet" href="style.css?v=80c26cc2">
+<link rel="stylesheet" href="inner.css?v=6691820b">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page">
@@ -37,16 +37,30 @@
       </ul>
     </nav>
     <div class="hd__tools">
-      <div class="size" role="group" aria-label="字體大小">
-        <span class="size__label" aria-hidden="true">字體</span>
-        <button type="button" data-size="m" aria-pressed="true" aria-label="標準字體">A</button>
-        <button type="button" data-size="l" aria-pressed="false" aria-label="較大字體">A</button>
-        <button type="button" data-size="xl" aria-pressed="false" aria-label="最大字體">A</button>
+      <!-- Text size and language: each a button that opens a short list (pick.js) -->
+      <div class="pick pick--size">
+        <button class="pick__btn" type="button" aria-expanded="false" aria-controls="pick-size">
+          <span class="pick__aa" aria-hidden="true">A<span>A</span></span>
+          <span class="pick__label">字體</span>
+          <svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg>
+        </button>
+        <ul class="pick__list" id="pick-size" hidden>
+          <li><button type="button" data-size="m" aria-pressed="true"><span class="pick__a" aria-hidden="true">A</span><span>標準字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+          <li><button type="button" data-size="l" aria-pressed="false"><span class="pick__a pick__a--l" aria-hidden="true">A</span><span>較大字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+          <li><button type="button" data-size="xl" aria-pressed="false"><span class="pick__a pick__a--xl" aria-hidden="true">A</span><span>最大字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+        </ul>
       </div>
-      <div class="lang" aria-label="語言">
-        <a href="./" data-set-lang="hant" lang="zh-Hant">繁</a>
-        <a href="?lang=hans" data-set-lang="hans" lang="zh-Hans">简</a>
-        <a href="?lang=en" data-set-lang="en" lang="en">EN</a>
+      <div class="pick pick--lang">
+        <button class="pick__btn" type="button" aria-expanded="false" aria-controls="pick-lang">
+          <svg class="icon pick__globe" aria-hidden="true"><use href="icons.svg#globe-simple"/></svg>
+          <span class="pick__value" lang="zh-Hant">繁</span>
+          <svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg>
+        </button>
+        <ul class="pick__list" id="pick-lang" hidden>
+          <li><a href="./" data-set-lang="hant" lang="zh-Hant"><span>繁體中文</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+          <li><a href="?lang=hans" data-set-lang="hans" lang="zh-Hans"><span>简体中文</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+          <li><a href="?lang=en" data-set-lang="en" lang="en"><span>English</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+        </ul>
       </div>
       <a class="icon-btn" href="resources.html" aria-label="搜尋"><svg class="icon"><use href="icons.svg#magnifying-glass"/></svg></a>
       <button class="icon-btn hd__menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="開啟選單"><svg class="icon"><use href="icons.svg#list"/></svg></button>
@@ -152,8 +166,8 @@
 
 <main id="main">
 <section class="ph ph--contact" id="top" aria-labelledby="page-title">
-  <svg class="rib rib--right rib--edge" style="top:40px" width="260" height="300" viewBox="1220 20 260 300" aria-hidden="true" focusable="false"><path pathLength="1" d="M1480 60C1340 40 1230 110 1260 210C1290 300 1400 290 1480 250" stroke="#F5D547" stroke-width="48"/></svg>
-  <svg class="rib rib--fade rib--edge hello-line" style="bottom:0;--fade:50px" width="300" height="110" viewBox="680 440 300 110" aria-hidden="true" focusable="false"><path pathLength="1" d="M700 560C760 470 860 450 960 470" stroke="#1E50B4" stroke-width="10"/></svg>
+  <svg class="rib rib--right rib--edge" style="top:40px" width="260" height="300" viewBox="1220 20 260 300" aria-hidden="true" focusable="false"><path pathLength="1" d="M1480 60C1340 40 1230 110 1260 210C1290 300 1400 290 1480 250" stroke="#FECF13" stroke-width="48"/></svg>
+  <svg class="rib rib--fade rib--edge hello-line" style="bottom:0;--fade:50px" width="300" height="110" viewBox="680 440 300 110" aria-hidden="true" focusable="false"><path pathLength="1" d="M700 560C760 470 860 450 960 470" stroke="#022169" stroke-width="10"/></svg>
   <div class="confetti" aria-hidden="true">
     <i style="--x:48%;--y:12%;--c:var(--yellow);--s:14px"></i><i style="--x:78%;--y:8%;--c:#fff;--s:10px;--d:1s"></i><i style="--x:66%;--y:14%;--c:var(--blue);--s:12px;--d:.5s"></i>
     <i style="--x:96%;--y:64%;--c:var(--blue);--s:12px;--d:2s"></i><i style="--x:89%;--y:90%;--c:#fff;--s:14px;--d:1.5s"></i><i style="--x:47%;--y:48%;--c:#fff;--s:10px"></i><i style="--x:77%;--y:58%;--c:var(--yellow);--s:10px;--d:2.5s"></i>
@@ -217,7 +231,7 @@
         <g stroke="#fff" fill="none" stroke-linecap="round"><path d="M-20 40C300 20 700 60 1240 30" stroke-width="20"/><path d="M-20 300C300 280 600 330 1240 300" stroke-width="14"/><path d="M520 -20C540 120 500 260 560 440" stroke-width="16"/><path d="M1000 -20C960 140 1060 280 1020 440" stroke-width="12"/>
         <path d="M640 90C760 120 900 110 1240 80" stroke-width="12"/><path d="M700 220C800 240 920 236 1240 200" stroke-width="8"/><path d="M300 60C340 200 300 300 340 440" stroke-width="10"/><path d="M1120 -20C1110 100 1140 200 1130 300" stroke-width="8"/></g>
       </svg>
-      <span class="omap__pin" aria-hidden="true"><svg viewBox="0 0 56 72"><path d="M28 70S4 44 4 27a24 24 0 0 1 48 0c0 17-24 43-24 43z" fill="#1E50B4" stroke="#fff" stroke-width="3"/><circle cx="28" cy="27" r="9" fill="#fff"/></svg></span>
+      <span class="omap__pin" aria-hidden="true"><svg viewBox="0 0 56 72"><path d="M28 70S4 44 4 27a24 24 0 0 1 48 0c0 17-24 43-24 43z" fill="#022169" stroke="#fff" stroke-width="3"/><circle cx="28" cy="27" r="9" fill="#fff"/></svg></span>
       <div class="omap__card">
         <h2 class="omap__h" id="office-title">計劃辦事處</h2>
         <p>新界沙田 威爾斯親王醫院<br>賽馬會公共衞生及基層醫療學院</p>
@@ -243,7 +257,7 @@
       <p class="ft__h">健康生活，<br>由今天開始。</p>
       <div class="ft__cta">
         <a class="btn btn--white" href="how-it-works.html"><span class="btn__txt">了解計劃如何運作</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
-        <a class="btn btn--white" href="#"><span class="btn__txt">開啟社區資源地圖</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
+        <a class="btn btn--white" href="map.html"><span class="btn__txt">開啟社區資源地圖</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
       </div>
     </div>
     <nav class="ft__map" aria-label="網站地圖">
@@ -258,13 +272,16 @@
     <span class="ft__logo"><img src="img/hkjc-logo-hd.svg" alt="香港賽馬會慈善信託基金"></span>
     <span class="ft__logo"><img src="img/jcsphpc-logo.png" alt="香港中文大學賽馬會公共衞生及基層醫療學院"></span>
     <p class="ft__copy">© 2026 香港中文大學賽馬會公共衞生及基層醫療學院</p>
-    <a class="ft__top-btn" href="#top"><span class="circle"><svg class="icon"><use href="icons.svg#caret-right"/></svg></span>返回頁頂</a>
   </div>
 </footer>
 
+<!-- Back to top: floating, shown once the reader is past the first screen (main.js) -->
+<a class="to-top" href="#top"><svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg><span class="to-top__txt">返回頁頂</span></a>
+
 <div class="stalker" aria-hidden="true"><div class="stalker__circle">查看</div></div>
-<script src="i18n.js"></script>
-<script src="main.js"></script>
-<script src="inner.js"></script>
+<script src="i18n.js?v=fd3769d1"></script>
+<script src="pick.js?v=a09a5d6f"></script>
+<script src="main.js?v=537f0202"></script>
+<script src="inner.js?v=51d4d805"></script>
 </body>
 </html>

@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="inner.css">
+<link rel="stylesheet" href="style.css?v=80c26cc2">
+<link rel="stylesheet" href="inner.css?v=6691820b">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page">
@@ -37,16 +37,30 @@
       </ul>
     </nav>
     <div class="hd__tools">
-      <div class="size" role="group" aria-label="字體大小">
-        <span class="size__label" aria-hidden="true">字體</span>
-        <button type="button" data-size="m" aria-pressed="true" aria-label="標準字體">A</button>
-        <button type="button" data-size="l" aria-pressed="false" aria-label="較大字體">A</button>
-        <button type="button" data-size="xl" aria-pressed="false" aria-label="最大字體">A</button>
+      <!-- Text size and language: each a button that opens a short list (pick.js) -->
+      <div class="pick pick--size">
+        <button class="pick__btn" type="button" aria-expanded="false" aria-controls="pick-size">
+          <span class="pick__aa" aria-hidden="true">A<span>A</span></span>
+          <span class="pick__label">字體</span>
+          <svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg>
+        </button>
+        <ul class="pick__list" id="pick-size" hidden>
+          <li><button type="button" data-size="m" aria-pressed="true"><span class="pick__a" aria-hidden="true">A</span><span>標準字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+          <li><button type="button" data-size="l" aria-pressed="false"><span class="pick__a pick__a--l" aria-hidden="true">A</span><span>較大字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+          <li><button type="button" data-size="xl" aria-pressed="false"><span class="pick__a pick__a--xl" aria-hidden="true">A</span><span>最大字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+        </ul>
       </div>
-      <div class="lang" aria-label="語言">
-        <a href="./" data-set-lang="hant" lang="zh-Hant">繁</a>
-        <a href="?lang=hans" data-set-lang="hans" lang="zh-Hans">简</a>
-        <a href="?lang=en" data-set-lang="en" lang="en">EN</a>
+      <div class="pick pick--lang">
+        <button class="pick__btn" type="button" aria-expanded="false" aria-controls="pick-lang">
+          <svg class="icon pick__globe" aria-hidden="true"><use href="icons.svg#globe-simple"/></svg>
+          <span class="pick__value" lang="zh-Hant">繁</span>
+          <svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg>
+        </button>
+        <ul class="pick__list" id="pick-lang" hidden>
+          <li><a href="./" data-set-lang="hant" lang="zh-Hant"><span>繁體中文</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+          <li><a href="?lang=hans" data-set-lang="hans" lang="zh-Hans"><span>简体中文</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+          <li><a href="?lang=en" data-set-lang="en" lang="en"><span>English</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+        </ul>
       </div>
       <a class="icon-btn" href="resources.html" aria-label="搜尋"><svg class="icon"><use href="icons.svg#magnifying-glass"/></svg></a>
       <button class="icon-btn hd__menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="開啟選單"><svg class="icon"><use href="icons.svg#list"/></svg></button>
@@ -152,7 +166,7 @@
 
 <main id="main">
 <section class="ph ph--topic" id="top" aria-labelledby="page-title">
-  <svg class="rib rib--left rib--edge" style="top:64px" width="760" height="220" viewBox="0 0 760 220" aria-hidden="true" focusable="false"><path pathLength="1" d="M-40 170C170 120 380 40 560 60C650 70 720 100 780 130" stroke="#F2A9CB" stroke-width="16"/></svg>
+  <svg class="rib rib--left rib--edge" style="top:64px" width="760" height="220" viewBox="0 0 760 220" aria-hidden="true" focusable="false"><path pathLength="1" d="M-40 170C170 120 380 40 560 60C650 70 720 100 780 130" stroke="#7DE8FA" stroke-width="16"/></svg>
   <div class="wrap ph__grid">
     <div>
       <nav class="crumb" aria-label="導覽路徑"><ol><li><a href="index.html">首頁</a></li><li><a href="topics.html">健康樂齡</a></li><li aria-current="page">認知健康</li></ol></nav>
@@ -185,7 +199,7 @@
 </section>
 
 <section class="section bg-paper has-rib" id="tips" aria-labelledby="tips-title">
-  <svg class="rib rib--right rib--edge rib--fade" style="bottom:-260px" width="300" height="820" viewBox="0 0 300 820" aria-hidden="true" focusable="false"><path pathLength="1" d="M340 50C160 60 60 190 120 300C175 400 265 350 235 280C200 205 70 290 95 440C115 560 250 640 272 820" stroke="#F2A9CB" stroke-width="46"/></svg>
+  <svg class="rib rib--right rib--edge rib--fade" style="bottom:-260px" width="300" height="820" viewBox="0 0 300 820" aria-hidden="true" focusable="false"><path pathLength="1" d="M340 50C160 60 60 190 120 300C175 400 265 350 235 280C200 205 70 290 95 440C115 560 250 640 272 820" stroke="#7DE8FA" stroke-width="46"/></svg>
   <div class="wrap">
     <div class="sh">
       <p class="sh__eyebrow">日常小貼士</p>
@@ -221,11 +235,11 @@
     <div class="news-col">
       <h2 class="news-col__title" data-fade>附近的活動</h2>
       <ul data-stagger>
-        <li><a class="row arrow-hover" href="#"><p class="row__meta"><span class="tag">認知健康</span>2026/10/20（二）下午 2:30–4:00</p><p class="row__title">記憶力訓練小組</p><span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></li>
-        <li><a class="row arrow-hover" href="#"><p class="row__meta"><span class="tag">認知健康</span>2026/10/27（二）上午 10:00–11:30</p><p class="row__title">長者智能手機班</p><span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></li>
-        <li><a class="row arrow-hover" href="#"><p class="row__meta"><span class="tag">社交參與</span>2026/11/03（二）下午 2:00–4:00</p><p class="row__title">象棋同樂日</p><span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></li>
+        <li><a class="row arrow-hover" href="activity.html"><p class="row__meta"><span class="tag">認知健康</span>2026/10/20（二）下午 2:30–4:00</p><p class="row__title">記憶力訓練小組</p><span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></li>
+        <li><a class="row arrow-hover" href="activity.html"><p class="row__meta"><span class="tag">認知健康</span>2026/10/27（二）上午 10:00–11:30</p><p class="row__title">長者智能手機班</p><span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></li>
+        <li><a class="row arrow-hover" href="activity.html"><p class="row__meta"><span class="tag">社交參與</span>2026/11/03（二）下午 2:00–4:00</p><p class="row__title">象棋同樂日</p><span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></li>
       </ul>
-      <div class="section-foot" data-fade><a class="btn" href="#"><span class="btn__txt">所有活動</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></div>
+      <div class="section-foot" data-fade><a class="btn" href="activities.html"><span class="btn__txt">所有活動</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></div>
     </div>
     <div class="news-col">
       <h2 class="news-col__title" data-fade>資源</h2>
@@ -250,7 +264,7 @@
       <li><a class="card-link topic arrow-hover" href="topic-move.html"><div class="thumb" data-img><img src="img/topic-active-800.webp" alt="" loading="lazy"></div><div class="topic__row"><div><p class="topic__no">02</p><h3 class="topic__name">活動能力與運動</h3></div><span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></div></a></li>
       <li><a class="card-link topic arrow-hover" href="topic-eat.html"><div class="thumb" data-img><img src="img/topic-eat-800.webp" alt="" loading="lazy"></div><div class="topic__row"><div><p class="topic__no">03</p><h3 class="topic__name">營養與活力</h3></div><span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></div></a></li>
       <li><a class="card-link topic arrow-hover" href="topic-mind.html"><div class="thumb" data-img><img src="img/res-garden-800.webp" alt="" loading="lazy"></div><div class="topic__row"><div><p class="topic__no">05</p><h3 class="topic__name">心理健康</h3></div><span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></div></a></li>
-      <li><a class="card-link topic arrow-hover" href="#"><div class="thumb" data-img><img src="img/news-friends-800.webp" alt="" loading="lazy"></div><div class="topic__row"><div><p class="topic__no">06</p><h3 class="topic__name">社交參與</h3></div><span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></div></a></li>
+      <li><a class="card-link topic arrow-hover" href="topic-social.html"><div class="thumb" data-img><img src="img/news-friends-800.webp" alt="" loading="lazy"></div><div class="topic__row"><div><p class="topic__no">06</p><h3 class="topic__name">社交參與</h3></div><span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></div></a></li>
     </ul>
     <div class="section-foot" data-fade><a class="btn" href="topics.html"><span class="btn__txt">全部八個主題</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a></div>
   </div>
@@ -263,7 +277,7 @@
       <p class="ft__h">健康生活，<br>由今天開始。</p>
       <div class="ft__cta">
         <a class="btn btn--white" href="how-it-works.html"><span class="btn__txt">了解計劃如何運作</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
-        <a class="btn btn--white" href="#"><span class="btn__txt">開啟社區資源地圖</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
+        <a class="btn btn--white" href="map.html"><span class="btn__txt">開啟社區資源地圖</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
       </div>
     </div>
     <nav class="ft__map" aria-label="網站地圖">
@@ -278,13 +292,16 @@
     <span class="ft__logo"><img src="img/hkjc-logo-hd.svg" alt="香港賽馬會慈善信託基金"></span>
     <span class="ft__logo"><img src="img/jcsphpc-logo.png" alt="香港中文大學賽馬會公共衞生及基層醫療學院"></span>
     <p class="ft__copy">© 2026 香港中文大學賽馬會公共衞生及基層醫療學院</p>
-    <a class="ft__top-btn" href="#top"><span class="circle"><svg class="icon"><use href="icons.svg#caret-right"/></svg></span>返回頁頂</a>
   </div>
 </footer>
 
+<!-- Back to top: floating, shown once the reader is past the first screen (main.js) -->
+<a class="to-top" href="#top"><svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg><span class="to-top__txt">返回頁頂</span></a>
+
 <div class="stalker" aria-hidden="true"><div class="stalker__circle">查看</div></div>
-<script src="i18n.js"></script>
-<script src="main.js"></script>
-<script src="inner.js"></script>
+<script src="i18n.js?v=fd3769d1"></script>
+<script src="pick.js?v=a09a5d6f"></script>
+<script src="main.js?v=537f0202"></script>
+<script src="inner.js?v=51d4d805"></script>
 </body>
 </html>

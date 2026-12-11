@@ -97,4 +97,11 @@
     status.textContent = t(missing ? '請填寫「你的問題」。' : '示範版本：表格不會送出。');
     if (missing) msg.focus();
   }));
+
+  /* detail pages: print button; download is for show in the demo */
+  $$('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
+  $$('[data-demo-dl]').forEach(b => b.addEventListener('click', () => {
+    const s = $('[data-dl-status]');
+    if (s) s.textContent = t('示範版本：暫時未有檔案下載。');
+  }));
 })();

@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Red+Hat+Display:wght@700;900&family=Red+Hat+Text:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="inner.css">
+<link rel="stylesheet" href="style.css?v=80c26cc2">
+<link rel="stylesheet" href="inner.css?v=6691820b">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="page">
@@ -37,16 +37,30 @@
       </ul>
     </nav>
     <div class="hd__tools">
-      <div class="size" role="group" aria-label="字體大小">
-        <span class="size__label" aria-hidden="true">字體</span>
-        <button type="button" data-size="m" aria-pressed="true" aria-label="標準字體">A</button>
-        <button type="button" data-size="l" aria-pressed="false" aria-label="較大字體">A</button>
-        <button type="button" data-size="xl" aria-pressed="false" aria-label="最大字體">A</button>
+      <!-- Text size and language: each a button that opens a short list (pick.js) -->
+      <div class="pick pick--size">
+        <button class="pick__btn" type="button" aria-expanded="false" aria-controls="pick-size">
+          <span class="pick__aa" aria-hidden="true">A<span>A</span></span>
+          <span class="pick__label">字體</span>
+          <svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg>
+        </button>
+        <ul class="pick__list" id="pick-size" hidden>
+          <li><button type="button" data-size="m" aria-pressed="true"><span class="pick__a" aria-hidden="true">A</span><span>標準字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+          <li><button type="button" data-size="l" aria-pressed="false"><span class="pick__a pick__a--l" aria-hidden="true">A</span><span>較大字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+          <li><button type="button" data-size="xl" aria-pressed="false"><span class="pick__a pick__a--xl" aria-hidden="true">A</span><span>最大字體</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></button></li>
+        </ul>
       </div>
-      <div class="lang" aria-label="語言">
-        <a href="./" data-set-lang="hant" lang="zh-Hant">繁</a>
-        <a href="?lang=hans" data-set-lang="hans" lang="zh-Hans">简</a>
-        <a href="?lang=en" data-set-lang="en" lang="en">EN</a>
+      <div class="pick pick--lang">
+        <button class="pick__btn" type="button" aria-expanded="false" aria-controls="pick-lang">
+          <svg class="icon pick__globe" aria-hidden="true"><use href="icons.svg#globe-simple"/></svg>
+          <span class="pick__value" lang="zh-Hant">繁</span>
+          <svg class="icon pick__caret" aria-hidden="true"><use href="icons.svg#caret-right"/></svg>
+        </button>
+        <ul class="pick__list" id="pick-lang" hidden>
+          <li><a href="./" data-set-lang="hant" lang="zh-Hant"><span>繁體中文</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+          <li><a href="?lang=hans" data-set-lang="hans" lang="zh-Hans"><span>简体中文</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+          <li><a href="?lang=en" data-set-lang="en" lang="en"><span>English</span><svg class="icon pick__tick" aria-hidden="true"><use href="icons.svg#check-circle"/></svg></a></li>
+        </ul>
       </div>
       <a class="icon-btn" href="resources.html" aria-label="搜尋"><svg class="icon"><use href="icons.svg#magnifying-glass"/></svg></a>
       <button class="icon-btn hd__menu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="開啟選單"><svg class="icon"><use href="icons.svg#list"/></svg></button>
@@ -154,7 +168,7 @@
 <section class="ph ph--qa has-rib" id="top" aria-labelledby="page-title">
   <div class="wrap ph__grid">
     <div>
-      <nav class="crumb" aria-label="導覽路徑"><ol><li><a href="index.html">首頁</a></li><li><a href="#">專家解答</a></li><li aria-current="page">所有專家解答</li></ol></nav>
+      <nav class="crumb" aria-label="導覽路徑"><ol><li><a href="index.html">首頁</a></li><li>專家解答</li><li aria-current="page">所有專家解答</li></ol></nav>
       <p class="eyebrow">專家解答</p>
       <h1 class="ph__h1 ph__h1--xl" id="page-title">專家<br>為你解答</h1>
       <p class="ph__sub">問得清楚，答得明白。</p>
@@ -166,7 +180,7 @@
       </form>
     </div>
     <div class="pills">
-      <svg class="rib rib--edge rib--fade pills__rib" width="1700" height="580" viewBox="0 0 1700 580" aria-hidden="true" focusable="false"><path pathLength="1" d="M40 770C170 610 300 490 450 462C540 446 610 478 700 468C840 452 990 370 1320 230C1460 170 1600 110 1760 40" stroke="#F5D547" stroke-width="58"/></svg>
+      <svg class="rib rib--edge rib--fade pills__rib" width="1700" height="580" viewBox="0 0 1700 580" aria-hidden="true" focusable="false"><path pathLength="1" d="M40 770C170 610 300 490 450 462C540 446 610 478 700 468C840 452 990 370 1320 230C1460 170 1600 110 1760 40" stroke="#FECF13" stroke-width="58"/></svg>
       <svg class="bubbles" viewBox="0 0 110 70" aria-hidden="true" focusable="false"><path d="M4 4h56v34H30l-12 12V38H4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M70 20h36v26h-8v10l-10-10H70z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
       <figure class="pill"><span class="pill__back"></span><div class="pill__photo"><img src="img/expert-dietitian-560.webp" alt="營養師的人像照片"></div><figcaption>營養師</figcaption></figure>
       <figure class="pill"><span class="pill__back"></span><div class="pill__photo"><img src="img/expert-physio-560.webp" alt="物理治療師的人像照片"></div><figcaption>物理治療師</figcaption></figure>
@@ -176,7 +190,7 @@
 </section>
 
 <section class="section bg-paper has-rib" aria-labelledby="list-title">
-  <svg class="rib rib--right rib--edge" style="top:420px" width="260" height="620" viewBox="0 0 260 620" aria-hidden="true" focusable="false"><path pathLength="1" d="M300 40C130 50 40 180 100 290C150 380 240 340 215 270C185 195 60 260 70 400C80 520 190 585 300 600" stroke="#F5D547" stroke-width="44"/></svg>
+  <svg class="rib rib--right rib--edge" style="top:420px" width="260" height="620" viewBox="0 0 260 620" aria-hidden="true" focusable="false"><path pathLength="1" d="M300 40C130 50 40 180 100 290C150 380 240 340 215 270C185 195 60 260 70 400C80 520 190 585 300 600" stroke="#FECF13" stroke-width="44"/></svg>
   <div class="wrap qa-layout" data-filter-root>
     <h2 class="visually-hidden" id="list-title">所有專家解答</h2>
     <aside aria-label="篩選">
@@ -205,14 +219,14 @@
     <div>
       <div class="list-bar"><p class="list-count" aria-live="polite" data-count-label="顯示 N 條解答">顯示 8 條解答</p><p class="list-count">排序：最新</p></div>
       <ul class="experts experts--2" data-stagger>
-        <li data-tags="move pt"><a class="expert arrow-hover" href="#"><span class="expert__role">物理治療師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">怎樣減低在家跌倒的風險？</h3><p class="expert__a">恆常做平衡及肌力運動、保持光線充足和通道暢通。</p><p class="expert__foot">活動能力與運動<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
-        <li data-tags="eat dt"><a class="expert arrow-hover" href="#"><span class="expert__role">營養師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">年紀大了，需要多吃蛋白質嗎？</h3><p class="expert__a">蛋白質有助保持肌肉力量，早餐尤其容易不足。</p><p class="expert__foot">營養與活力<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
-        <li data-tags="cog psy"><a class="expert arrow-hover" href="#"><span class="expert__role">心理學家</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">經常忘記別人的名字正常嗎？</h3><p class="expert__a">想起名字需時較長是常見的，影響生活就值得檢查。</p><p class="expert__foot">認知健康<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
-        <li data-tags="move pt"><a class="expert arrow-hover" href="#"><span class="expert__role">物理治療師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">膝頭痛還可以做運動嗎？</h3><p class="expert__a">多數情況下可以，揀合適的運動，例如水中運動。</p><p class="expert__foot">活動能力與運動<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
-        <li data-tags="mind social psy"><a class="expert arrow-hover" href="#"><span class="expert__role">心理學家</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">退休後經常覺得悶，怎麼辦？</h3><p class="expert__a">建立新的日常節奏，參加小組活動，多和朋友聯絡。</p><p class="expert__foot">心理健康<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
-        <li data-tags="eat dt"><a class="expert arrow-hover" href="#"><span class="expert__role">營養師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">飲湯可以補充營養嗎？</h3><p class="expert__a">湯水本身營養有限，記得吃湯渣裏的肉和菜。</p><p class="expert__foot">營養與活力<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
-        <li data-tags="cog ot"><a class="expert arrow-hover" href="#"><span class="expert__role">職業治療師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">打麻將對腦筋有幫助嗎？</h3><p class="expert__a">要記牌、計算和與人互動，是不錯的腦部活動。</p><p class="expert__foot">認知健康<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
-        <li data-tags="med ot"><a class="expert arrow-hover" href="#"><span class="expert__role">職業治療師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">每天要吃幾種藥，怎樣才不會忘記？</h3><p class="expert__a">用分格藥盒和簡單的服藥紀錄卡，按時間放好。</p><p class="expert__foot">藥物及健康管理<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
+        <li data-tags="move pt"><a class="expert arrow-hover" href="answer.html"><span class="expert__role">物理治療師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">怎樣減低在家跌倒的風險？</h3><p class="expert__a">恆常做平衡及肌力運動、保持光線充足和通道暢通。</p><p class="expert__foot">活動能力與運動<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
+        <li data-tags="eat dt"><a class="expert arrow-hover" href="answer.html"><span class="expert__role">營養師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">年紀大了，需要多吃蛋白質嗎？</h3><p class="expert__a">蛋白質有助保持肌肉力量，早餐尤其容易不足。</p><p class="expert__foot">營養與活力<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
+        <li data-tags="cog psy"><a class="expert arrow-hover" href="answer.html"><span class="expert__role">心理學家</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">經常忘記別人的名字正常嗎？</h3><p class="expert__a">想起名字需時較長是常見的，影響生活就值得檢查。</p><p class="expert__foot">認知健康<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
+        <li data-tags="move pt"><a class="expert arrow-hover" href="answer.html"><span class="expert__role">物理治療師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">膝頭痛還可以做運動嗎？</h3><p class="expert__a">多數情況下可以，揀合適的運動，例如水中運動。</p><p class="expert__foot">活動能力與運動<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
+        <li data-tags="mind social psy"><a class="expert arrow-hover" href="answer.html"><span class="expert__role">心理學家</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">退休後經常覺得悶，怎麼辦？</h3><p class="expert__a">建立新的日常節奏，參加小組活動，多和朋友聯絡。</p><p class="expert__foot">心理健康<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
+        <li data-tags="eat dt"><a class="expert arrow-hover" href="answer.html"><span class="expert__role">營養師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">飲湯可以補充營養嗎？</h3><p class="expert__a">湯水本身營養有限，記得吃湯渣裏的肉和菜。</p><p class="expert__foot">營養與活力<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
+        <li data-tags="cog ot"><a class="expert arrow-hover" href="answer.html"><span class="expert__role">職業治療師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">打麻將對腦筋有幫助嗎？</h3><p class="expert__a">要記牌、計算和與人互動，是不錯的腦部活動。</p><p class="expert__foot">認知健康<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
+        <li data-tags="med ot"><a class="expert arrow-hover" href="answer.html"><span class="expert__role">職業治療師</span><span class="expert__q" aria-hidden="true">Q.</span><h3 class="expert__title">每天要吃幾種藥，怎樣才不會忘記？</h3><p class="expert__a">用分格藥盒和簡單的服藥紀錄卡，按時間放好。</p><p class="expert__foot">藥物及健康管理<span class="pass"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></p></a></li>
       </ul>
       <p class="empty" data-empty hidden>暫時未有這個組合的解答，請選擇其他主題或專家。</p>
       <nav class="pager" aria-label="分頁">
@@ -233,7 +247,7 @@
       <p class="ft__h">健康生活，<br>由今天開始。</p>
       <div class="ft__cta">
         <a class="btn btn--white" href="how-it-works.html"><span class="btn__txt">了解計劃如何運作</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
-        <a class="btn btn--white" href="#"><span class="btn__txt">開啟社區資源地圖</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
+        <a class="btn btn--white" href="map.html"><span class="btn__txt">開啟社區資源地圖</span><span class="btn__arrow"><svg class="icon"><use href="icons.svg#arrow-right"/></svg><svg class="icon"><use href="icons.svg#arrow-right"/></svg></span></a>
       </div>
     </div>
     <nav class="ft__map" aria-label="網站地圖">
@@ -248,13 +262,16 @@
     <span class="ft__logo"><img src="img/hkjc-logo-hd.svg" alt="香港賽馬會慈善信託基金"></span>
     <span class="ft__logo"><img src="img/jcsphpc-logo.png" alt="香港中文大學賽馬會公共衞生及基層醫療學院"></span>
     <p class="ft__copy">© 2026 香港中文大學賽馬會公共衞生及基層醫療學院</p>
-    <a class="ft__top-btn" href="#top"><span class="circle"><svg class="icon"><use href="icons.svg#caret-right"/></svg></span>返回頁頂</a>
   </div>
 </footer>
 
+<!-- Back to top: floating, shown once the reader is past the first screen (main.js) -->
+<a class="to-top" href="#top"><svg class="icon" aria-hidden="true"><use href="icons.svg#caret-right"/></svg><span class="to-top__txt">返回頁頂</span></a>
+
 <div class="stalker" aria-hidden="true"><div class="stalker__circle">查看</div></div>
-<script src="i18n.js"></script>
-<script src="main.js"></script>
-<script src="inner.js"></script>
+<script src="i18n.js?v=fd3769d1"></script>
+<script src="pick.js?v=a09a5d6f"></script>
+<script src="main.js?v=537f0202"></script>
+<script src="inner.js?v=51d4d805"></script>
 </body>
 </html>

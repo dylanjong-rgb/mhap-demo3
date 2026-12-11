@@ -20,8 +20,8 @@
   const copy = [$('.hero__copy'), $('.hero__slogan')];
   const lines = {
     yellow: { el: $('.l-yellow'), delay: .0, dur: .41, from: 1 },
-    pink1: { el: $('.l-pink1'), delay: .04, dur: 1.67, from: -1 },
-    pink2: { el: $('.l-pink2'), delay: .43, dur: .6, from: 1 },
+    sky1: { el: $('.l-sky1'), delay: .04, dur: 1.67, from: -1 },
+    sky2: { el: $('.l-sky2'), delay: .43, dur: .6, from: 1 },
   };
 
   function finishIntro() {
@@ -75,6 +75,24 @@
     requestAnimationFrame(tick);
   }
 
+  /* ---------- Hero fits the window (2026-12-11) ---------- */
+  // From 641px the hero is one window tall with the headline, buttons and slogan at its foot (style.css).
+  // The photos take the height that is left (150–360px, and at most 30% of the window width), so the whole hero shows without scrolling.
+  const hero = $('.hero');
+  const fitHero = () => {
+    if (!hero || !staff || !copy[0] || !copy[1]) return;
+    if (innerWidth <= 640) { hero.style.removeProperty('--ph'); return; }
+    const px = (el, p) => parseFloat(getComputedStyle(el)[p]) || 0;
+    const used = px(hero, 'paddingTop') + px(hero, 'paddingBottom') + px(staff, 'paddingTop') + px(staff, 'marginBottom')
+      + copy[0].offsetHeight + copy[1].offsetHeight + px(copy[1], 'marginTop');
+    const ph = Math.max(150, Math.min(360, innerWidth * 0.3, (innerHeight - used) / 1.39)); // photo + the lower row's offset (0.385 of it), rounded up
+    hero.style.setProperty('--ph', `${Math.floor(ph)}px`);
+  };
+  fitHero();
+  addEventListener('resize', fitHero);
+  if ('ResizeObserver' in window && copy[0]) { const ro = new ResizeObserver(fitHero); copy.forEach(c => c && ro.observe(c)); }
+  if (document.fonts) document.fonts.ready.then(fitHero);
+
   // The intro plays once per visit (tab session). Later loads, such as a language switch, open on the finished hero.
   const whenLoaded = fn => (document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true }));
   // inner pages have no intro and no photo strip
@@ -107,7 +125,9 @@
     whenLoaded(restore); // again once images and fonts have settled the layout
   }
 
-  /* ---------- Header: hide on scroll down, show on scroll up ---------- */
+  /* ---------- Header: hide on scroll down, show on scroll up. Back-to-top button after the first screen ---------- */
+  const showTop = () => body.classList.toggle('show-top', scrollY > innerHeight * 0.8);
+  showTop();
   let lastY = 0, ticking = false;
   addEventListener('scroll', () => {
     if (ticking) return;
@@ -115,6 +135,7 @@
     requestAnimationFrame(() => {
       const y = scrollY;
       body.classList.toggle('is-scrolled', y > 300);
+      showTop();
       if (y <= 0) body.classList.remove('scrollDown', 'scrollUp');
       else if (y > lastY && y >= innerHeight / 2) { body.classList.add('scrollDown'); body.classList.remove('scrollUp'); }
       else if (y < lastY) { body.classList.remove('scrollDown'); body.classList.add('scrollUp'); }
@@ -191,10 +212,10 @@
   // remembered between visits and across languages
   const setSize = v => {
     document.documentElement.dataset.size = v;
-    $$('.size button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.size === v)));
+    $$('button[data-size]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.size === v)));
     try { localStorage.setItem('mhap-size', v); } catch (e) {}
   };
-  $$('.size button').forEach(b => b.addEventListener('click', () => setSize(b.dataset.size)));
+  $$('button[data-size]').forEach(b => b.addEventListener('click', () => setSize(b.dataset.size)));
   try { const saved = localStorage.getItem('mhap-size'); if (saved) setSize(saved); } catch (e) {}
 
   /* ---------- Links: showcase only. Click gives feedback but does not leave the page ---------- */
