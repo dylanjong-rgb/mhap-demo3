@@ -16,7 +16,7 @@
   /* ---------- Intro ---------- */
   const intro = $('.intro');
   const staff = $('.hero__staff');
-  const figs = $$('figure', staff);
+  const figs = staff ? $$('figure', staff) : [];
   const copy = [$('.hero__copy'), $('.hero__slogan')];
   const lines = {
     yellow: { el: $('.l-yellow'), delay: .0, dur: .41, from: 1 },
@@ -77,7 +77,9 @@
 
   // The intro plays once per visit (tab session). Later loads, such as a language switch, open on the finished hero.
   const whenLoaded = fn => (document.readyState === 'complete' ? fn() : addEventListener('load', fn, { once: true }));
-  if (document.documentElement.classList.contains('intro-seen')) {
+  // inner pages have no intro and no photo strip
+  if (!staff) {}
+  else if (document.documentElement.classList.contains('intro-seen')) {
     finishIntro();
     whenLoaded(startMarquee);
   } else whenLoaded(playIntro);
@@ -121,29 +123,59 @@
     });
   }, { passive: true });
 
-  /* ---------- Mega menu: hover or keyboard focus ---------- */
+  /* ---------- Mega menu ----------
+     A top item is a button: it opens its panel (mouse hover, click/tap, or Enter/Space) and never
+     leaves the page. The pages themselves are the links inside the panel. */
   const hd = $('.hd');
   const triggers = $$('[data-mega]', $('.hd__nav'));
   const panels = $$('.mega__panel');
+  const panelOf = t => panels.find(p => p.dataset.mega === t.dataset.mega);
+  let openedAt = 0;
   const closeMega = () => {
-    triggers.forEach(t => t.classList.remove('is-active'));
+    triggers.forEach(t => { t.classList.remove('is-active'); t.setAttribute('aria-expanded', 'false'); });
     panels.forEach(p => { p.classList.remove('is-active'); p.setAttribute('aria-hidden', 'true'); });
     body.classList.remove('is-mega-open');
   };
   const openMega = t => {
-    const p = panels.find(p => p.dataset.mega === t.dataset.mega);
-    triggers.forEach(x => x.classList.toggle('is-active', x === t));
+    const p = panelOf(t);
+    if (t.getAttribute('aria-expanded') !== 'true') openedAt = performance.now();
+    triggers.forEach(x => { x.classList.toggle('is-active', x === t); x.setAttribute('aria-expanded', String(x === t)); });
     panels.forEach(x => { const on = x === p; x.classList.toggle('is-active', on); x.setAttribute('aria-hidden', on ? 'false' : 'true'); });
     body.classList.add('is-mega-open');
   };
-  triggers.forEach(t => {
-    t.addEventListener('mouseenter', () => openMega(t));
-    t.addEventListener('focusin', () => openMega(t));
+  const canHover = matchMedia('(hover: hover)').matches;
+  triggers.forEach((t, i) => {
+    if (canHover) t.addEventListener('mouseenter', () => openMega(t));
+    t.addEventListener('click', e => {
+      const open = t.getAttribute('aria-expanded') === 'true';
+      // a click right after hover-open keeps the panel open instead of closing it again
+      if (open && performance.now() - openedAt > 400) return closeMega();
+      openMega(t);
+      // opened from the keyboard: move into the panel so its links come next
+      // (after a short delay: the panel is not focusable until its fade-in has started)
+      if (e.detail === 0) { const first = $('a', panelOf(t)); if (first) setTimeout(() => first.focus(), 40); }
+    });
+    // inside a panel, Tab past the last link goes on to the next menu button, Shift+Tab from the first goes back
+    const links = $$('a', panelOf(t));
+    panelOf(t).addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      if (!e.shiftKey && document.activeElement === links[links.length - 1]) {
+        e.preventDefault(); closeMega(); (triggers[i + 1] || t).focus();
+      } else if (e.shiftKey && document.activeElement === links[0]) {
+        e.preventDefault(); t.focus();
+      }
+    });
   });
-  hd.addEventListener('mouseleave', closeMega);
+  hd.addEventListener('mouseleave', () => { if (canHover) closeMega(); });
   $$('.hd__logo, .hd__tools').forEach(el => el.addEventListener('mouseenter', closeMega));
-  hd.addEventListener('focusout', e => { if (!hd.contains(e.relatedTarget)) closeMega(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape') { closeMega(); closeNav(); } });
+  hd.addEventListener('focusout', e => { if (e.relatedTarget && !hd.contains(e.relatedTarget)) closeMega(); });
+  document.addEventListener('click', e => { if (!hd.contains(e.target)) closeMega(); });
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const t = triggers.find(x => x.getAttribute('aria-expanded') === 'true');
+    closeMega(); closeNav();
+    if (t && hd.contains(document.activeElement)) t.focus();
+  });
 
   /* ---------- Mobile menu ---------- */
   const menuBtn = $('.hd__menu');
